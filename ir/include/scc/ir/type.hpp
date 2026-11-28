@@ -98,7 +98,7 @@ namespace scc::ir
     class PointerType : public Type
     {
     public:
-        explicit PointerType(Context &context, Type *element);
+        explicit PointerType(Context &context);
 
         [[nodiscard]] bool Compare(Type *type) const override;
         [[nodiscard]] size_t GetSize() const override;
@@ -106,14 +106,6 @@ namespace scc::ir
         [[nodiscard]] bool IsElement() const override;
 
         std::ostream &Print(std::ostream &stream) const override;
-
-        [[nodiscard]] Type *GetElement() const override;
-
-        [[nodiscard]] size_t GetElementCount() const override;
-        [[nodiscard]] Type *GetElement(size_t index) const override;
-
-    private:
-        Type *m_Element;
     };
 
     class ArrayType : public Type

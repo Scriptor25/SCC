@@ -6,9 +6,11 @@ scc::ir::PointerDifferenceInstruction::PointerDifferenceInstruction(
     Type *type,
     Block *block,
     std::string name,
+    Type *element_type,
     Value *left,
     Value *right)
     : Instruction(type, block, std::move(name)),
+      m_ElementType(element_type),
       m_Left(left),
       m_Right(right)
 {
@@ -60,7 +62,9 @@ std::ostream &scc::ir::PointerDifferenceInstruction::Print(std::ostream &stream)
 
     m_Type->Print(stream) << " ptrdiff ";
 
-    m_Left->PrintOperand(stream, true);
+    m_ElementType->Print(stream) << ", ";
+
+    m_Left->PrintOperand(stream, false);
 
     stream << ", ";
 

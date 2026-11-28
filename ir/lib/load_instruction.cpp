@@ -1,4 +1,5 @@
 #include <scc/ir/instruction.hpp>
+#include <scc/ir/type.hpp>
 
 #include <scc/assert.hpp>
 
@@ -55,7 +56,11 @@ std::ostream &scc::ir::LoadInstruction::Print(std::ostream &stream) const
     else if (!m_Volatile)
         return stream;
 
-    return m_Pointer->PrintOperand(stream << "load " << (m_Volatile ? "volatile " : ""), true);
+    m_Type->Print(stream) << " load ";
+    if (m_Volatile)
+        stream << "volatile ";
+
+    return m_Pointer->PrintOperand(stream, false);
 }
 
 std::ostream &scc::ir::LoadInstruction::PrintAssembly(std::ostream &stream, LoweringContext &context) const

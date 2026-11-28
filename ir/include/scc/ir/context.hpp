@@ -34,12 +34,13 @@ namespace scc::ir
         IntType *GetInt32Type();
         IntType *GetInt64Type();
         IntType *GetIntNType(uint64_t bit_width);
+        IntType *GetPtrSizeType();
 
         FloatType *GetFloat32Type();
         FloatType *GetFloat64Type();
         FloatType *GetFloatNType(uint64_t bit_width);
 
-        PointerType *GetPointerType(Type *element);
+        PointerType *GetPointerType();
 
         ArrayType *GetArrayType(Type *element, uint64_t length);
         VectorType *GetVectorType(Type *element, uint64_t length);
@@ -55,6 +56,7 @@ namespace scc::ir
         ConstantInt *GetInt64(uint64_t value);
         ConstantInt *GetIntN(uint64_t bit_width, uint64_t value);
         ConstantInt *GetInt(IntType *type, uint64_t value);
+        ConstantInt *GetPtrSize(uint64_t value);
 
         ConstantFloat *GetFloat32(float32_t value);
         ConstantFloat *GetFloat64(float64_t value);

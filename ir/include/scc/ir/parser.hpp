@@ -134,16 +134,16 @@ namespace scc::ir
         Instruction *ParseReturnInstruction();
         Instruction *ParseStoreInstruction();
 
-        Instruction *ParseLoadInstruction(std::string name);
+        Instruction *ParseLoadInstruction(std::string name, Type *type);
         Instruction *ParseICompareInstruction(std::string name);
         Instruction *ParseIOperatorInstruction(std::string name);
         Instruction *ParseFCompareInstruction(std::string name);
         Instruction *ParseFOperatorInstruction(std::string name);
         Instruction *ParseCallInstruction(std::string name);
         Instruction *ParseElementInstruction(std::string name);
-        Instruction *ParsePhiInstruction(std::string name);
+        Instruction *ParsePhiInstruction(std::string name, Type *type);
         Instruction *ParseAllocInstruction(std::string name);
-        Instruction *ParseCastInstruction(std::string name);
+        Instruction *ParseCastInstruction(std::string name, Type *type);
 
     private:
         std::istream &m_Stream;

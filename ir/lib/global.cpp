@@ -4,7 +4,7 @@
 #include <scc/assert.hpp>
 
 scc::ir::Global::Global(Type *type, std::string name)
-    : Constant(type->GetContext().GetPointerType(type)),
+    : Constant(type->GetContext().GetPointerType()),
       m_Name(std::move(name))
 {
 }

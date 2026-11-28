@@ -9,8 +9,10 @@ scc::ir::AllocInstruction::AllocInstruction(
     PointerType *type,
     Block *block,
     std::string name,
+    Type *element_type,
     const uint64_t count)
     : Instruction(type, block, std::move(name)),
+      m_ElementType(element_type),
       m_Count(count)
 {
 }
@@ -20,8 +22,7 @@ std::ostream &scc::ir::AllocInstruction::Print(std::ostream &stream) const
     if (IsUsed())
         stream << '%' << m_Name << " = ";
 
-    const auto *element_type = m_Type->GetElement();
-    element_type->Print(stream << "alloc ");
+    m_ElementType->Print(stream << "alloc ");
 
     if (m_Count == 1)
         return stream;

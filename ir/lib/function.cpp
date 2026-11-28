@@ -36,6 +36,16 @@ scc::ir::Function::~Function()
     m_Arguments.clear();
 }
 
+scc::ir::Type *scc::ir::Function::GetResult() const
+{
+    return m_Result;
+}
+
+bool scc::ir::Function::IsVariadic() const
+{
+    return m_Variadic;
+}
+
 std::ostream &scc::ir::Function::Print(std::ostream &stream) const
 {
     m_Result->Print(stream << "function ") << " @" << m_Name << '(';

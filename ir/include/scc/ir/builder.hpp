@@ -48,6 +48,7 @@ namespace scc::ir
 
         PointerDifferenceInstruction *CreatePointerDifference(
             Type *type,
+            Type *element_type,
             Value *left,
             Value *right,
             std::string name = {});
@@ -134,24 +135,27 @@ namespace scc::ir
             std::string name = {});
 
         AllocInstruction *CreateAlloc(
-            Type *type,
+            Type *element_type,
             uint64_t count = 1,
             std::string name = {});
         LoadInstruction *CreateLoad(
+            Type *type,
             Value *pointer,
             bool is_volatile,
             std::string name = {});
         StoreInstruction *CreateStore(
             Value *pointer,
-            Value *value,
+            Value *element,
             bool is_volatile);
 
         ElementPointerInstruction *CreateElementPointer(
+            Type *element_type,
             Value *pointer,
             std::vector<Value *> indices,
             std::string name = {});
 
         ElementPointerInstruction *CreateConstantElementPointer(
+            Type *element_type,
             Value *pointer,
             const std::vector<int64_t> &indices,
             std::string name = {});

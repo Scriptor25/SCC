@@ -1,4 +1,5 @@
 #include <scc/cc/builder.hpp>
+#include <scc/cc/type.hpp>
 #include <scc/cc/value.hpp>
 
 #include <scc/ir/builder.hpp>
@@ -49,7 +50,9 @@ scc::cc::LValue::LValue(const QualifiedType type, ir::Value *ptr)
 
 scc::ir::Value *scc::cc::LValue::Load(Builder &builder, const bool is_volatile) const
 {
-    return builder.GetIRBuilder().CreateLoad(Ptr, is_volatile);
+    auto *element_type = Ty->Generate(builder);
+
+    return builder.GetIRBuilder().CreateLoad(element_type, Ptr, is_volatile);
 }
 
 void scc::cc::LValue::Store(ir::Context &, ir::Builder &builder, ir::Value *value, const bool is_volatile) const

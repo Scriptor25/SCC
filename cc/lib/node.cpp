@@ -62,7 +62,7 @@ void scc::cc::FunctionNode::Generate(Builder &builder) const
 
         const auto *function_pointer_type = builder.GetContext().GetPointerType(
             {
-                .Base = function_type,
+                .Base  = function_type,
                 .Const = true,
             });
 
@@ -459,12 +459,11 @@ scc::cc::QualifiedType scc::cc::StringExpressionNode::GetType(Builder &builder) 
 const scc::cc::Value *scc::cc::StringExpressionNode::GenerateValue(Builder &builder) const
 {
     auto *value = builder.GetIRBuilder().CreateString(builder.GetIRModule(), Val);
-    auto *pointer = builder.GetIRBuilder().CreateConstantElementPointer(value, { 0, 0 });
 
     const auto *char_type = builder.GetContext().GetIntegerType(IntegerKind::Char);
     const auto *pointer_type = builder.GetContext().GetPointerType({ .Base = char_type, .Const = true });
 
-    return builder.Manage(Value::CreateR({ .Base = pointer_type, .Const = true }, pointer));
+    return builder.Manage(Value::CreateR({ .Base = pointer_type, .Const = true }, value));
 }
 
 int64_t scc::cc::StringExpressionNode::EvaluateConstantInteger() const
@@ -627,21 +626,30 @@ const scc::cc::Value *scc::cc::SubscriptExpressionNode::GenerateValue(Builder &b
 
     if (const auto *pointer_type = dynamic_cast<const PointerType *>(*base_type))
     {
+        auto *element_type = pointer_type->Element->Generate(builder);
+
         auto *base_value = base->Load(builder);
         auto *index_value = index->Load(builder);
 
-        auto *value = builder.GetIRBuilder().CreateElementPointer(base_value, { index_value });
+        auto *value = builder.GetIRBuilder().CreateElementPointer(
+            element_type,
+            base_value,
+            { index_value });
 
         return builder.Manage(Value::CreateL(pointer_type->Element, value));
     }
 
     if (const auto *array_type = dynamic_cast<const ArrayType *>(*base_type))
     {
+        auto *element_type = array_type->Element->Generate(builder);
+
         auto *base_value = base->Reference();
         auto *index_value = index->Load(builder);
 
-        auto *pointer = builder.GetIRBuilder().CreateConstantElementPointer(base_value, { 0 });
-        auto *value = builder.GetIRBuilder().CreateElementPointer(pointer, { index_value });
+        auto *value = builder.GetIRBuilder().CreateElementPointer(
+            element_type,
+            base_value,
+            { index_value });
 
         return builder.Manage(Value::CreateL(array_type->Element, value));
     }
@@ -748,7 +756,15 @@ const scc::cc::Value *scc::cc::UnaryExpressionNode::GenerateValue(Builder &build
 
         ir::Value *value;
         if (type->IsPointer())
-            value = builder.GetIRBuilder().CreateConstantElementPointer(operand_value, { 1 });
+        {
+            const auto *pointer_type = dynamic_cast<const PointerType *>(type.Base);
+            auto *element_type = pointer_type->Element->Generate(builder);
+
+            value = builder.GetIRBuilder().CreateConstantElementPointer(
+                element_type,
+                operand_value,
+                { 1 });
+        }
         else
         {
             ir::Value *one;
@@ -773,7 +789,15 @@ const scc::cc::Value *scc::cc::UnaryExpressionNode::GenerateValue(Builder &build
 
         ir::Value *value;
         if (type->IsPointer())
-            value = builder.GetIRBuilder().CreateConstantElementPointer(operand_value, { -1 });
+        {
+            const auto *pointer_type = dynamic_cast<const PointerType *>(type.Base);
+            auto *element_type = pointer_type->Element->Generate(builder);
+
+            value = builder.GetIRBuilder().CreateConstantElementPointer(
+                element_type,
+                operand_value,
+                { -1 });
+        }
         else
         {
             ir::Value *one;
@@ -796,6 +820,9 @@ const scc::cc::Value *scc::cc::UnaryExpressionNode::GenerateValue(Builder &build
 
     case UnaryOperator::SuffixDecrement:
         Error("TODO: suffix decrement");
+
+    default:
+        Error("undefined unary operator");
     }
 }
 
@@ -910,14 +937,24 @@ const scc::cc::Value *scc::cc::BinaryExpressionNode::GenerateValue(Builder &buil
             if (left_type->IsPointer() && right_type->IsInteger())
             {
                 type = left_type;
+
+                const auto *pointer_type = dynamic_cast<const PointerType *>(left_type.Base);
+                auto *element_type = pointer_type->Element->Generate(builder);
+
                 value = builder.GetIRBuilder().CreateElementPointer(
+                    element_type,
                     left_value,
                     { right_value });
             }
             else if (right_type->IsPointer() && left_type->IsInteger())
             {
                 type = right_type;
+
+                const auto *pointer_type = dynamic_cast<const PointerType *>(right_type.Base);
+                auto *element_type = pointer_type->Element->Generate(builder);
+
                 value = builder.GetIRBuilder().CreateElementPointer(
+                    element_type,
                     right_value,
                     { left_value });
             }
@@ -929,7 +966,12 @@ const scc::cc::Value *scc::cc::BinaryExpressionNode::GenerateValue(Builder &buil
             if (left_type->IsPointer() && right_type->IsInteger())
             {
                 type = left_type;
+
+                const auto *pointer_type = dynamic_cast<const PointerType *>(left_type.Base);
+                auto *element_type = pointer_type->Element->Generate(builder);
+
                 value = builder.GetIRBuilder().CreateElementPointer(
+                    element_type,
                     left_value,
                     { right_value });
             }
@@ -941,7 +983,12 @@ const scc::cc::Value *scc::cc::BinaryExpressionNode::GenerateValue(Builder &buil
             if (left_type->IsPointer() && right_type->IsInteger())
             {
                 type = left_type;
+
+                const auto *pointer_type = dynamic_cast<const PointerType *>(left_type.Base);
+                auto *element_type = pointer_type->Element->Generate(builder);
+
                 value = builder.GetIRBuilder().CreateElementPointer(
+                    element_type,
                     left_value,
                     { builder.Negative(right_value) });
             }
@@ -950,11 +997,16 @@ const scc::cc::Value *scc::cc::BinaryExpressionNode::GenerateValue(Builder &buil
                 // TODO: platform dependent
                 type = QualifiedType
                 {
-                    .Base = builder.GetContext().GetIntegerType(IntegerKind::SignedLongLong),
+                    .Base  = builder.GetContext().GetIntegerType(IntegerKind::SignedLongLong),
                     .Const = true,
                 };
+
+                const auto *pointer_type = dynamic_cast<const PointerType *>(left_type.Base);
+                auto *element_type = pointer_type->Element->Generate(builder);
+
                 value = builder.GetIRBuilder().CreatePointerDifference(
                     type->Generate(builder),
+                    element_type,
                     left_value,
                     right_value);
             }
@@ -966,7 +1018,12 @@ const scc::cc::Value *scc::cc::BinaryExpressionNode::GenerateValue(Builder &buil
             if (left_type->IsPointer() && right_type->IsInteger())
             {
                 type = left_type;
+
+                const auto *pointer_type = dynamic_cast<const PointerType *>(left_type.Base);
+                auto *element_type = pointer_type->Element->Generate(builder);
+
                 value = builder.GetIRBuilder().CreateElementPointer(
+                    element_type,
                     left_value,
                     { builder.Negative(right_value) });
             }
@@ -1083,6 +1140,7 @@ const scc::cc::Value *scc::cc::BinaryExpressionNode::GenerateValue(Builder &buil
             value = builder.GetIRBuilder().CreateICompareEQU(value_type, left_value, right_value);
         else if (type->IsFloatingPoint())
         {
+            // TODO: ordered vs unordered
             if (true)
                 value = builder.GetIRBuilder().CreateFCompareOEQ(value_type, left_value, right_value);
             else
@@ -1094,6 +1152,7 @@ const scc::cc::Value *scc::cc::BinaryExpressionNode::GenerateValue(Builder &buil
             value = builder.GetIRBuilder().CreateICompareNEQ(value_type, left_value, right_value);
         else if (type->IsFloatingPoint())
         {
+            // TODO: ordered vs unordered
             if (true)
                 value = builder.GetIRBuilder().CreateFCompareONE(value_type, left_value, right_value);
             else
@@ -1110,6 +1169,7 @@ const scc::cc::Value *scc::cc::BinaryExpressionNode::GenerateValue(Builder &buil
         }
         else if (type->IsFloatingPoint())
         {
+            // TODO: ordered vs unordered
             if (true)
                 value = builder.GetIRBuilder().CreateFCompareOLT(value_type, left_value, right_value);
             else
@@ -1126,6 +1186,7 @@ const scc::cc::Value *scc::cc::BinaryExpressionNode::GenerateValue(Builder &buil
         }
         else if (type->IsFloatingPoint())
         {
+            // TODO: ordered vs unordered
             if (true)
                 value = builder.GetIRBuilder().CreateFCompareOLE(value_type, left_value, right_value);
             else
@@ -1142,6 +1203,7 @@ const scc::cc::Value *scc::cc::BinaryExpressionNode::GenerateValue(Builder &buil
         }
         else if (type->IsFloatingPoint())
         {
+            // TODO: ordered vs unordered
             if (true)
                 value = builder.GetIRBuilder().CreateFCompareOGT(value_type, left_value, right_value);
             else
@@ -1158,6 +1220,7 @@ const scc::cc::Value *scc::cc::BinaryExpressionNode::GenerateValue(Builder &buil
         }
         else if (type->IsFloatingPoint())
         {
+            // TODO: ordered vs unordered
             if (true)
                 value = builder.GetIRBuilder().CreateFCompareOGE(value_type, left_value, right_value);
             else
@@ -1233,7 +1296,7 @@ scc::cc::QualifiedType scc::cc::TernaryExpressionNode::GetType(Builder &builder)
 
     return QualifiedType
     {
-        .Base = type,
+        .Base  = type,
         .Const = true,
     };
 }

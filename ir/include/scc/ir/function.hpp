@@ -18,6 +18,9 @@ namespace scc::ir
         explicit Function(FunctionType *type, std::string name);
         ~Function() override;
 
+        [[nodiscard]] Type *GetResult() const;
+        [[nodiscard]] bool IsVariadic() const;
+
         std::ostream &Print(std::ostream &stream) const override;
 
         std::ostream &PrintAssembly(std::ostream &stream, LoweringContext &context) const override;

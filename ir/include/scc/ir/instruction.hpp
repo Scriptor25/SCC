@@ -324,6 +324,7 @@ namespace scc::ir
             PointerType *type,
             Block *block,
             std::string name,
+            Type *element_type,
             uint64_t count);
 
         std::ostream &Print(std::ostream &stream) const override;
@@ -333,6 +334,7 @@ namespace scc::ir
         [[nodiscard]] uint64_t GetCount() const;
 
     private:
+        Type *m_ElementType;
         uint64_t m_Count;
     };
 
@@ -396,6 +398,7 @@ namespace scc::ir
             Type *type,
             Block *block,
             std::string name,
+            Type *element_type,
             Value *pointer,
             std::vector<Value *> indices);
         ~ElementPointerInstruction() override;
@@ -412,6 +415,7 @@ namespace scc::ir
         [[nodiscard]] Value *GetIndex(size_t index) const;
 
     private:
+        Type *m_ElementType;
         Value *m_Pointer;
         std::vector<Value *> m_Indices;
     };
@@ -423,6 +427,7 @@ namespace scc::ir
             Type *type,
             Block *block,
             std::string name,
+            FunctionType *function_type,
             Value *callee,
             std::vector<Value *> arguments);
         ~CallInstruction() override;
@@ -439,6 +444,7 @@ namespace scc::ir
         [[nodiscard]] Value *GetArgument(unsigned index) const;
 
     private:
+        FunctionType *m_FunctionType;
         Value *m_Callee;
         std::vector<Value *> m_Arguments;
     };
@@ -496,6 +502,7 @@ namespace scc::ir
             Type *type,
             Block *block,
             std::string name,
+            Type *element_type,
             Value *left,
             Value *right);
         ~PointerDifferenceInstruction() override;
@@ -508,6 +515,8 @@ namespace scc::ir
         std::ostream &PrintAssembly(std::ostream &stream, LoweringContext &context) const override;
 
     private:
+        Type *m_ElementType;
+
         Value *m_Left;
         Value *m_Right;
     };

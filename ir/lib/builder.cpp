@@ -10,6 +10,7 @@
 #include <scc/assert.hpp>
 
 #include <ranges>
+#include <strings.h>
 
 static void assert_type_match(scc::ir::Type *a, scc::ir::Type *b)
 {
@@ -130,9 +131,8 @@ scc::ir::Type *scc::ir::Builder::GetInsertFunctionResult() const
     Assert(m_InsertBlock, "insert block must not be null");
 
     const auto *function = m_InsertBlock->GetFunction();
-    const auto *function_type = dynamic_cast<FunctionType *>(function->GetType()->GetElement());
 
-    return function_type->GetResult();
+    return function->GetResult();
 }
 
 scc::ir::Value *scc::ir::Builder::CreateEmpty(Type *type, std::string name) const
@@ -161,11 +161,13 @@ scc::ir::NotNullInstruction *scc::ir::Builder::CreateNotNull(Value *value, std::
 
 scc::ir::PointerDifferenceInstruction *scc::ir::Builder::CreatePointerDifference(
     Type *type,
+    Type *element_type,
     Value *left,
     Value *right,
     std::string name)
 {
     Assert(type, "type must not be null");
+    Assert(element_type, "element type must not be null");
     Assert(left, "left must not be null");
     Assert(right, "right must not be null");
 
@@ -176,6 +178,7 @@ scc::ir::PointerDifferenceInstruction *scc::ir::Builder::CreatePointerDifference
         type,
         m_InsertBlock,
         std::move(name),
+        element_type,
         left,
         right);
 }
@@ -620,82 +623,87 @@ scc::ir::PhiInstruction *scc::ir::Builder::CreatePhi(
         std::move(nodes));
 }
 
-scc::ir::AllocInstruction *scc::ir::Builder::CreateAlloc(Type *type, uint64_t count, std::string name)
+scc::ir::AllocInstruction *scc::ir::Builder::CreateAlloc(Type *element_type, uint64_t count, std::string name)
 {
-    Assert(type, "type must not be null");
+    Assert(element_type, "element type must not be null");
     Assert(count, "count must not be 0");
 
     if (name.empty())
         name = m_InsertBlock->GenerateValueName();
 
     return Create<AllocInstruction>(
-        m_Context.GetPointerType(type),
+        m_Context.GetPointerType(),
         m_InsertBlock,
         std::move(name),
+        element_type,
         count);
 }
 
-scc::ir::LoadInstruction *scc::ir::Builder::CreateLoad(Value *pointer, bool is_volatile, std::string name)
+scc::ir::LoadInstruction *scc::ir::Builder::CreateLoad(
+    Type *type,
+    Value *pointer,
+    bool is_volatile,
+    std::string name)
 {
+    Assert(type, "type must not be null");
     Assert(pointer, "pointer must not be null");
 
     auto *pointer_type = pointer->GetType();
     Assert(pointer_type->GetKind() == Kind::Pointer, "type {} is not a kind of pointer", pointer_type);
-
-    auto *element_type = pointer_type->GetElement();
 
     if (name.empty())
         name = m_InsertBlock->GenerateValueName();
 
     return Create<LoadInstruction>(
-        element_type,
+        type,
         m_InsertBlock,
         std::move(name),
         pointer,
         is_volatile);
 }
 
-scc::ir::StoreInstruction *scc::ir::Builder::CreateStore(Value *pointer, Value *value, bool is_volatile)
+scc::ir::StoreInstruction *scc::ir::Builder::CreateStore(Value *pointer, Value *element, bool is_volatile)
 {
     Assert(pointer, "pointer must not be null");
-    Assert(value, "value must not be null");
+    Assert(element, "element must not be null");
 
     auto *pointer_type = pointer->GetType();
     Assert(pointer_type->GetKind() == Kind::Pointer, "type {} is not a kind of pointer", pointer_type);
-
-    auto *element_type = pointer_type->GetElement();
-    auto *value_type = value->GetType();
-
-    assert_type_match(value_type, element_type);
 
     return Create<StoreInstruction>(
         m_Context.GetVoidType(),
         m_InsertBlock,
         pointer,
-        value,
+        element,
         is_volatile);
 }
 
 scc::ir::ElementPointerInstruction *scc::ir::Builder::CreateElementPointer(
+    Type *element_type,
     Value *pointer,
     std::vector<Value *> indices,
     std::string name)
 {
+    Assert(element_type, "element type must not be null");
     Assert(pointer, "pointer must not be null");
     Assert(!indices.empty(), "indices must not be empty");
 
     auto *pointer_type = pointer->GetType();
-
     Assert(pointer_type->GetKind() == Kind::Pointer, "type {} is not a kind of pointer", pointer_type);
 
-    for (auto *index : indices)
+    auto *type = element_type;
+
+    // first index only moves pointer over elements
+    for (std::size_t i = 1; i < indices.size(); ++i)
     {
-        Assert(pointer_type->GetElementCount(), "type {} does not have any elements to index into", pointer_type);
+        Assert(type->GetElementCount(), "type {} does not have any elements to index into", type);
+
+        auto *index = indices[i];
 
         auto *index_type = index->GetType();
         Assert(index_type->GetKind() == Kind::Int, "type {} is not a kind of int", index_type);
 
-        if (pointer_type->GetKind() == Kind::Struct)
+        if (type->GetKind() == Kind::Struct)
         {
             const auto *constant_index = dynamic_cast<ConstantInt *>(index);
 
@@ -703,11 +711,11 @@ scc::ir::ElementPointerInstruction *scc::ir::Builder::CreateElementPointer(
 
             const auto index_value = constant_index->GetValue();
 
-            pointer_type = pointer_type->GetElement(index_value);
+            type = type->GetElement(index_value);
         }
         else
         {
-            pointer_type = pointer_type->GetElement();
+            type = type->GetElement();
         }
     }
 
@@ -715,44 +723,49 @@ scc::ir::ElementPointerInstruction *scc::ir::Builder::CreateElementPointer(
         name = m_InsertBlock->GenerateValueName();
 
     return Create<ElementPointerInstruction>(
-        m_Context.GetPointerType(pointer_type),
+        m_Context.GetPointerType(),
         m_InsertBlock,
         std::move(name),
+        element_type,
         pointer,
         std::move(indices));
 }
 
 scc::ir::ElementPointerInstruction *scc::ir::Builder::CreateConstantElementPointer(
+    Type *element_type,
     Value *pointer,
     const std::vector<int64_t> &indices,
     std::string name)
 {
+    Assert(element_type, "element type must not be null");
     Assert(pointer, "pointer must not be null");
     Assert(!indices.empty(), "indices must not be empty");
 
     auto *pointer_type = pointer->GetType();
-
     Assert(pointer_type->GetKind() == Kind::Pointer, "type {} is not a kind of pointer", pointer_type);
 
     std::vector<Value *> values(indices.size());
 
-    for (size_t i = 0; i < indices.size(); ++i)
+    auto *type = element_type;
+
+    // first index only moves pointer over elements
+    for (size_t i = 1; i < indices.size(); ++i)
     {
         const auto index = indices[i];
 
-        pointer_type = pointer_type->GetElement(index);
+        type = type->GetElement(index);
 
-        // TODO: platform dependent
-        values[i] = m_Context.GetInt64(index);
+        values[i] = m_Context.GetPtrSize(index);
     }
 
     if (name.empty())
         name = m_InsertBlock->GenerateValueName();
 
     return Create<ElementPointerInstruction>(
-        m_Context.GetPointerType(pointer_type),
+        m_Context.GetPointerType(),
         m_InsertBlock,
         std::move(name),
+        element_type,
         pointer,
         std::move(values));
 }
@@ -768,12 +781,7 @@ scc::ir::CallInstruction *scc::ir::Builder::CreateCall(
     Assert(!arguments.empty(), "arguments must not be empty");
 
     auto *callee_type = callee->GetType();
-
     Assert(callee_type->GetKind() == Kind::Pointer, "type {} is not a kind of pointer", callee_type);
-
-    auto *callee_element_type = dynamic_cast<PointerType *>(callee_type)->GetElement();
-
-    assert_type_match(callee_element_type, function_type);
 
     const auto count = function_type->GetArgumentCount();
 
@@ -790,6 +798,7 @@ scc::ir::CallInstruction *scc::ir::Builder::CreateCall(
         function_type->GetResult(),
         m_InsertBlock,
         std::move(name),
+        function_type,
         callee,
         std::move(arguments));
 }

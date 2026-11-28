@@ -1,15 +1,16 @@
 variable @format = [i8 x 15] "fib(%d) = %d\x0d\x0a\x00"
+variable @pi = f32 3.1415926535
 
-function i32 @atoi([i8])
-function i32 @printf([i8], ...)
+function i32 @atoi(ptr)
+function i32 @printf(ptr, ...)
 
 function i32 @fib(i32 %n) {
 .entry:
     br .head
 .head:
-    %a = phi i32 [ .entry, 0x0 ], [ .loop, %b ]
-    %b = phi i32 [ .entry, 0x1 ], [ .loop, %c ]
-    %i = phi i32 [ .entry, 0x0 ], [ .loop, %x ]
+    %a = i32 phi [ .entry, 0x0 ], [ .loop, %b ]
+    %b = i32 phi [ .entry, 0x1 ], [ .loop, %c ]
+    %i = i32 phi [ .entry, 0x0 ], [ .loop, %x ]
     %lt = ult i32 %i, %n
     br %lt, .loop, .end
 .loop:
@@ -20,18 +21,12 @@ function i32 @fib(i32 %n) {
     ret %a
 }
 
-function i32 @main(i32 %argc, [[i8]] %argv) {
+function i32 @main(i32 %argc, ptr %argv) {
 .entry:
-    %np = element [[i8]] %argv, i64 0x1
-    %ns = load [[i8]] %np
-    %n = call i32([i8]) @atoi, [i8] %ns
+    %np = element ptr %argv, 0x1
+    %ns = ptr load %np
+    %n = call i32(ptr) @atoi, ptr %ns
     %r = call i32(i32) @fib, i32 %n
-    %f = element [[i8 x 15]] @format, i64 0x0, i64 0x0
-    call i32([i8], ...) @printf, [i8] %f, i32 %n, i32 %r
+    call i32(ptr, ...) @printf, ptr @format, i32 %n, i32 %r
     ret %r
-}
-
-function f32 @pi() {
-.entry:
-    ret 3.1415926535
 }

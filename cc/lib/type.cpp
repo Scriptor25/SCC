@@ -530,7 +530,7 @@ scc::ir::PointerType *scc::cc::PointerType::Generate(Builder &builder) const
 {
     auto *element = Element->Generate(builder);
 
-    return builder.GetIRContext().GetPointerType(element);
+    return builder.GetIRContext().GetPointerType();
 }
 
 const scc::cc::Type *scc::cc::PointerType::Decay(Context &) const

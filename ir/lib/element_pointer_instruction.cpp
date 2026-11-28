@@ -9,9 +9,11 @@ scc::ir::ElementPointerInstruction::ElementPointerInstruction(
     Type *type,
     Block *block,
     std::string name,
+    Type *element_type,
     Value *pointer,
     std::vector<Value *> indices)
     : Instruction(type, block, std::move(name)),
+      m_ElementType(element_type),
       m_Pointer(pointer),
       m_Indices(std::move(indices))
 {
@@ -71,10 +73,10 @@ std::ostream &scc::ir::ElementPointerInstruction::Print(std::ostream &stream) co
     if (IsUsed())
         stream << '%' << m_Name << " = ";
 
-    m_Pointer->PrintOperand(stream << "element ", true);
+    m_Pointer->PrintOperand(m_ElementType->Print(stream << "element ") << " ", false);
 
     for (const auto *index : m_Indices)
-        index->PrintOperand(stream << ", ", true);
+        index->PrintOperand(stream << ", ", false);
 
     return stream;
 }

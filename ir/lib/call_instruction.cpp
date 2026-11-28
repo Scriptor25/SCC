@@ -9,9 +9,11 @@ scc::ir::CallInstruction::CallInstruction(
     Type *type,
     Block *block,
     std::string name,
+    FunctionType *function_type,
     Value *callee,
     std::vector<Value *> arguments)
     : Instruction(type, block, std::move(name)),
+      m_FunctionType(function_type),
       m_Callee(callee),
       m_Arguments(std::move(arguments))
 {
@@ -71,10 +73,8 @@ std::ostream &scc::ir::CallInstruction::Print(std::ostream &stream) const
     if (IsUsed())
         stream << '%' << m_Name << " = ";
 
-    const auto *type = m_Callee->GetType()->GetElement();
-    const auto *function_type = dynamic_cast<const FunctionType *>(type);
-
-    m_Callee->PrintOperand(function_type->Print(stream << "call ") << ' ', false);
+    m_FunctionType->Print(stream << "call ") << " ";
+    m_Callee->PrintOperand(stream, false);
 
     for (const auto *argument : m_Arguments)
         argument->PrintOperand(stream << ", ", true);

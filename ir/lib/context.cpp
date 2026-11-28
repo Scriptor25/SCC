@@ -82,6 +82,12 @@ scc::ir::IntType *scc::ir::Context::GetIntNType(uint64_t bit_width)
     return Get<IntType>(bit_width);
 }
 
+scc::ir::IntType *scc::ir::Context::GetPtrSizeType()
+{
+    const auto bit_width = m_Platform->ABI.DataLayout.PointerSize * 8;
+    return GetIntNType(bit_width);
+}
+
 scc::ir::FloatType *scc::ir::Context::GetFloat32Type()
 {
     return GetFloatNType(32);
@@ -102,9 +108,9 @@ scc::ir::FloatType *scc::ir::Context::GetFloatNType(uint64_t bit_width)
     return Get<FloatType>(bit_width);
 }
 
-scc::ir::PointerType *scc::ir::Context::GetPointerType(Type *element)
+scc::ir::PointerType *scc::ir::Context::GetPointerType()
 {
-    return Get<PointerType>(element);
+    return Get<PointerType>();
 }
 
 scc::ir::ArrayType *scc::ir::Context::GetArrayType(Type *element, uint64_t length)
@@ -171,6 +177,12 @@ scc::ir::ConstantInt *scc::ir::Context::GetInt(IntType *type, const uint64_t val
 {
     const auto mask = ~uint64_t() >> (64 - type->GetBitWidth());
     return Get<ConstantInt>(type, value & mask);
+}
+
+scc::ir::ConstantInt *scc::ir::Context::GetPtrSize(const uint64_t value)
+{
+    const auto bit_width = m_Platform->ABI.DataLayout.PointerSize * 8;
+    return GetIntN(bit_width, value);
 }
 
 scc::ir::ConstantFloat *scc::ir::Context::GetFloat32(const float32_t value)

@@ -61,9 +61,13 @@ void scc::ir::StoreInstruction::Replace(Value *value, Value *with)
 
 std::ostream &scc::ir::StoreInstruction::Print(std::ostream &stream) const
 {
-    return m_Value->PrintOperand(
-        m_Pointer->PrintOperand(stream << "store " << (m_Volatile ? "volatile " : ""), true) << ", ",
-        false);
+    stream << "store ";
+    if (m_Volatile)
+        stream << "volatile ";
+
+    m_Pointer->PrintOperand(stream, false) << ", ";
+
+    return m_Value->PrintOperand(stream, true);
 }
 
 std::ostream &scc::ir::StoreInstruction::PrintAssembly(std::ostream &stream, LoweringContext &context) const

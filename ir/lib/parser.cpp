@@ -27,6 +27,7 @@ void scc::ir::Parser::Parse()
         if (Skip(TokenType::EndOfLine))
             continue;
 
+        // variable @<name> = <type> <value>
         if (Skip(TokenType::Identifier, "variable"))
         {
             Expect(TokenType::Other, "@");
@@ -44,6 +45,7 @@ void scc::ir::Parser::Parse()
             continue;
         }
 
+        // function <result> @<name> ( <type> %<name> , ... ) { }
         if (Skip(TokenType::Identifier, "function"))
         {
             auto *result = ParseType();
@@ -266,8 +268,8 @@ scc::ir::Token &scc::ir::Parser::Next()
             {
                 const auto int_value = std::stoull(value, {}, static_cast<int>(base));
                 return m_Token = {
-                           .Type = TokenType::Integer,
-                           .Value = std::move(value),
+                           .Type     = TokenType::Integer,
+                           .Value    = std::move(value),
                            .IntValue = int_value
                        };
             }
@@ -282,8 +284,8 @@ scc::ir::Token &scc::ir::Parser::Next()
             {
                 const auto float_value = std::stold(value, {});
                 return m_Token = {
-                           .Type = TokenType::FloatingPoint,
-                           .Value = std::move(value),
+                           .Type       = TokenType::FloatingPoint,
+                           .Value      = std::move(value),
                            .FloatValue = static_cast<float64_t>(float_value)
                        };
             }
@@ -430,20 +432,13 @@ scc::ir::Type *scc::ir::Parser::ParseType()
     {
         auto *element = ParseType();
 
-        if (Skip(TokenType::Identifier, "x"))
-        {
-            const auto length = Skip().IntValue;
+        Expect(TokenType::Identifier, "x");
 
-            Expect(TokenType::Other, "]");
+        const auto length = Skip().IntValue;
 
-            base = m_Context.GetArrayType(element, length);
-        }
-        else
-        {
-            Expect(TokenType::Other, "]");
+        Expect(TokenType::Other, "]");
 
-            base = m_Context.GetPointerType(element);
-        }
+        base = m_Context.GetArrayType(element, length);
     }
     else if (Skip(TokenType::Other, "<"))
     {
@@ -491,6 +486,8 @@ scc::ir::Type *scc::ir::Parser::ParseType()
             base = m_Context.GetFloat32Type();
         else if (symbol == "f64")
             base = m_Context.GetFloat64Type();
+        else if (symbol == "ptr")
+            base = m_Context.GetPointerType();
         else
             Error("unexpected token");
     }
@@ -631,23 +628,14 @@ scc::ir::Instruction *scc::ir::Parser::ParseInstruction()
         Expect(TokenType::Other, "=");
     }
 
-    if (At(TokenType::Identifier, "load"))
-        return ParseLoadInstruction(std::move(name));
-
     if (At(TokenType::Identifier, "call"))
         return ParseCallInstruction(std::move(name));
 
     if (At(TokenType::Identifier, "element"))
         return ParseElementInstruction(std::move(name));
 
-    if (At(TokenType::Identifier, "phi"))
-        return ParsePhiInstruction(std::move(name));
-
     if (At(TokenType::Identifier, "alloc"))
         return ParseAllocInstruction(std::move(name));
-
-    if (At(TokenType::Identifier, "cast"))
-        return ParseCastInstruction(std::move(name));
 
     if (At(TokenType::Identifier, StringToICompare | std::views::keys))
         return ParseICompareInstruction(std::move(name));
@@ -660,6 +648,17 @@ scc::ir::Instruction *scc::ir::Parser::ParseInstruction()
 
     if (At(TokenType::Identifier, StringToFOperator | std::views::keys))
         return ParseFOperatorInstruction(std::move(name));
+
+    auto *type = ParseType();
+
+    if (At(TokenType::Identifier, "load"))
+        return ParseLoadInstruction(std::move(name), type);
+
+    if (At(TokenType::Identifier, "phi"))
+        return ParsePhiInstruction(std::move(name), type);
+
+    if (At(TokenType::Identifier, "cast"))
+        return ParseCastInstruction(std::move(name), type);
 
     Error("unexpected token");
 }
@@ -715,25 +714,27 @@ scc::ir::Instruction *scc::ir::Parser::ParseStoreInstruction()
 
     const auto is_volatile = Skip(TokenType::Identifier, "volatile");
 
-    auto *pointer_type = ParseType();
+    auto *pointer_type = m_Context.GetPointerType();
     auto *pointer = ParseValue(pointer_type);
 
-    auto *value_type = pointer_type->GetElement();
-    auto *value = ParseValue(value_type);
+    Expect(TokenType::Other, ",");
 
-    return m_Builder.CreateStore(pointer, value, is_volatile);
+    auto *element_type = ParseType();
+    auto *element = ParseValue(element_type);
+
+    return m_Builder.CreateStore(pointer, element, is_volatile);
 }
 
-scc::ir::Instruction *scc::ir::Parser::ParseLoadInstruction(std::string name)
+scc::ir::Instruction *scc::ir::Parser::ParseLoadInstruction(std::string name, Type *type)
 {
     Expect(TokenType::Identifier, "load");
 
     const auto is_volatile = Skip(TokenType::Identifier, "volatile");
 
-    auto *pointer_type = ParseType();
+    auto *pointer_type = m_Context.GetPointerType();
     auto *pointer = ParseValue(pointer_type);
 
-    return m_Builder.CreateLoad(pointer, is_volatile, std::move(name));
+    return m_Builder.CreateLoad(type, pointer, is_volatile, std::move(name));
 }
 
 scc::ir::Instruction *scc::ir::Parser::ParseICompareInstruction(std::string name)
@@ -825,13 +826,12 @@ scc::ir::Instruction *scc::ir::Parser::ParseCallInstruction(std::string name)
     Expect(TokenType::Identifier, "call");
 
     auto *type = ParseType();
-
     Assert(type->GetKind() == Kind::Function, "type {} is not a kind of function", type);
 
     auto *function_type = dynamic_cast<FunctionType *>(type);
     const auto argument_count = function_type->GetArgumentCount();
 
-    auto *callee = ParseValue(m_Context.GetPointerType(function_type));
+    auto *callee = ParseValue(m_Context.GetPointerType());
 
     std::vector<Value *> arguments;
     arguments.reserve(argument_count);
@@ -853,16 +853,18 @@ scc::ir::Instruction *scc::ir::Parser::ParseElementInstruction(std::string name)
 {
     Expect(TokenType::Identifier, "element");
 
-    auto *pointer_type = ParseType();
+    auto *element_type = ParseType();
+
+    auto *pointer_type = m_Context.GetPointerType();
     auto *pointer = ParseValue(pointer_type);
 
     Expect(TokenType::Other, ",");
 
     std::vector<Value *> indices;
 
+    auto *index_type = m_Context.GetPtrSizeType();
     while (!At(TokenType::EndOfLine))
     {
-        auto *index_type = ParseType();
         auto *index = ParseValue(index_type);
 
         indices.push_back(index);
@@ -871,14 +873,16 @@ scc::ir::Instruction *scc::ir::Parser::ParseElementInstruction(std::string name)
             Expect(TokenType::Other, ",");
     }
 
-    return m_Builder.CreateElementPointer(pointer, std::move(indices), std::move(name));
+    return m_Builder.CreateElementPointer(
+        element_type,
+        pointer,
+        std::move(indices),
+        std::move(name));
 }
 
-scc::ir::Instruction *scc::ir::Parser::ParsePhiInstruction(std::string name)
+scc::ir::Instruction *scc::ir::Parser::ParsePhiInstruction(std::string name, Type *type)
 {
     Expect(TokenType::Identifier, "phi");
-
-    auto *type = ParseType();
 
     std::vector<std::pair<Block *, Value *>> nodes;
 
@@ -912,18 +916,19 @@ scc::ir::Instruction *scc::ir::Parser::ParseAllocInstruction(std::string name)
 
     auto *type = ParseType();
 
-    const auto count = Expect(TokenType::Integer).IntValue;
+    if (Skip(TokenType::Other, ","))
+    {
+        const auto count = Expect(TokenType::Integer).IntValue;
 
-    return m_Builder.CreateAlloc(type, count, std::move(name));
+        return m_Builder.CreateAlloc(type, count, std::move(name));
+    }
+
+    return m_Builder.CreateAlloc(type, 1, std::move(name));
 }
 
-scc::ir::Instruction *scc::ir::Parser::ParseCastInstruction(std::string name)
+scc::ir::Instruction *scc::ir::Parser::ParseCastInstruction(std::string name, Type *type)
 {
     Expect(TokenType::Identifier, "cast");
-
-    auto *type = ParseType();
-
-    Expect(TokenType::Other, ",");
 
     auto *value_type = ParseType();
     auto *value = ParseValue(value_type);
