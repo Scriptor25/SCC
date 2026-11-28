@@ -6,10 +6,10 @@
 #include <ostream>
 
 scc::ir::CallInstruction::CallInstruction(
-    Type *type,
+    const Type *type,
     Block *block,
     std::string name,
-    FunctionType *function_type,
+    const FunctionType *function_type,
     Value *callee,
     std::vector<Value *> arguments)
     : Instruction(type, block, std::move(name)),

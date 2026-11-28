@@ -125,25 +125,26 @@ namespace scc::ir
             return Expect(type, std::vector<std::string_view>{ values... });
         }
 
-        Type *ParseType();
-        Constant *ParseConstant(Type *type);
-        Value *ParseValue(Type *type);
+        const Type *ParseType();
+
+        Constant *ParseConstant(const Type *type);
+        Value *ParseValue(const Type *type);
         Instruction *ParseInstruction();
 
         Instruction *ParseBranchInstruction();
         Instruction *ParseReturnInstruction();
         Instruction *ParseStoreInstruction();
 
-        Instruction *ParseLoadInstruction(std::string name, Type *type);
+        Instruction *ParseLoadInstruction(std::string name, const Type *type);
         Instruction *ParseICompareInstruction(std::string name);
         Instruction *ParseIOperatorInstruction(std::string name);
         Instruction *ParseFCompareInstruction(std::string name);
         Instruction *ParseFOperatorInstruction(std::string name);
         Instruction *ParseCallInstruction(std::string name);
         Instruction *ParseElementInstruction(std::string name);
-        Instruction *ParsePhiInstruction(std::string name, Type *type);
+        Instruction *ParsePhiInstruction(std::string name, const Type *type);
         Instruction *ParseAllocInstruction(std::string name);
-        Instruction *ParseCastInstruction(std::string name, Type *type);
+        Instruction *ParseCastInstruction(std::string name, const Type *type);
 
     private:
         std::istream &m_Stream;

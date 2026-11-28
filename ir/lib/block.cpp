@@ -155,7 +155,7 @@ void scc::ir::Block::Erase(const Instruction *instruction)
     Error("cannot erase instruction because block does not own it");
 }
 
-scc::ir::Value *scc::ir::Block::CreateEmpty(Type *type, std::string name) const
+scc::ir::Value *scc::ir::Block::CreateEmpty(const Type *type, std::string name) const
 {
     return m_Function->CreateEmpty(type, std::move(name));
 }

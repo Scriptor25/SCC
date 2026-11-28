@@ -42,37 +42,37 @@ const scc::Platform &scc::ir::Context::GetPlatform() const
     return *m_Platform;
 }
 
-scc::ir::VoidType *scc::ir::Context::GetVoidType()
+const scc::ir::VoidType *scc::ir::Context::GetVoidType()
 {
     return Get<VoidType>();
 }
 
-scc::ir::IntType *scc::ir::Context::GetInt1Type()
+const scc::ir::IntType *scc::ir::Context::GetInt1Type()
 {
     return GetIntNType(1);
 }
 
-scc::ir::IntType *scc::ir::Context::GetInt8Type()
+const scc::ir::IntType *scc::ir::Context::GetInt8Type()
 {
     return GetIntNType(8);
 }
 
-scc::ir::IntType *scc::ir::Context::GetInt16Type()
+const scc::ir::IntType *scc::ir::Context::GetInt16Type()
 {
     return GetIntNType(16);
 }
 
-scc::ir::IntType *scc::ir::Context::GetInt32Type()
+const scc::ir::IntType *scc::ir::Context::GetInt32Type()
 {
     return GetIntNType(32);
 }
 
-scc::ir::IntType *scc::ir::Context::GetInt64Type()
+const scc::ir::IntType *scc::ir::Context::GetInt64Type()
 {
     return GetIntNType(64);
 }
 
-scc::ir::IntType *scc::ir::Context::GetIntNType(uint64_t bit_width)
+const scc::ir::IntType *scc::ir::Context::GetIntNType(uint64_t bit_width)
 {
     Assert(
         m_Platform->IR.LegalIntWidth.contains(bit_width),
@@ -82,23 +82,23 @@ scc::ir::IntType *scc::ir::Context::GetIntNType(uint64_t bit_width)
     return Get<IntType>(bit_width);
 }
 
-scc::ir::IntType *scc::ir::Context::GetPtrSizeType()
+const scc::ir::IntType *scc::ir::Context::GetPtrSizeType()
 {
     const auto bit_width = m_Platform->ABI.DataLayout.PointerSize * 8;
     return GetIntNType(bit_width);
 }
 
-scc::ir::FloatType *scc::ir::Context::GetFloat32Type()
+const scc::ir::FloatType *scc::ir::Context::GetFloat32Type()
 {
     return GetFloatNType(32);
 }
 
-scc::ir::FloatType *scc::ir::Context::GetFloat64Type()
+const scc::ir::FloatType *scc::ir::Context::GetFloat64Type()
 {
     return GetFloatNType(64);
 }
 
-scc::ir::FloatType *scc::ir::Context::GetFloatNType(uint64_t bit_width)
+const scc::ir::FloatType *scc::ir::Context::GetFloatNType(uint64_t bit_width)
 {
     Assert(
         m_Platform->IR.LegalFloatWidth.contains(bit_width),
@@ -108,26 +108,26 @@ scc::ir::FloatType *scc::ir::Context::GetFloatNType(uint64_t bit_width)
     return Get<FloatType>(bit_width);
 }
 
-scc::ir::PointerType *scc::ir::Context::GetPointerType()
+const scc::ir::PointerType *scc::ir::Context::GetPointerType()
 {
     return Get<PointerType>();
 }
 
-scc::ir::ArrayType *scc::ir::Context::GetArrayType(Type *element, uint64_t length)
+const scc::ir::ArrayType *scc::ir::Context::GetArrayType(const Type *element, uint64_t length)
 {
     Assert(element->IsElement(), "type {} does not qualify as element", element);
 
     return Get<ArrayType>(element, length);
 }
 
-scc::ir::VectorType *scc::ir::Context::GetVectorType(Type *element, uint64_t length)
+const scc::ir::VectorType *scc::ir::Context::GetVectorType(const Type *element, uint64_t length)
 {
     Assert(element->IsElement(), "type {} does not qualify as element", element);
 
     return Get<VectorType>(element, length);
 }
 
-scc::ir::StructType *scc::ir::Context::GetStructType(std::vector<Type *> elements)
+const scc::ir::StructType *scc::ir::Context::GetStructType(std::vector<const Type *> elements)
 {
     for (auto *element : elements)
         Assert(element->IsElement(), "type {} does not qualify as element", element);
@@ -135,9 +135,9 @@ scc::ir::StructType *scc::ir::Context::GetStructType(std::vector<Type *> element
     return Get<StructType>(std::move(elements));
 }
 
-scc::ir::FunctionType *scc::ir::Context::GetFunctionType(
-    Type *result,
-    std::vector<Type *> arguments,
+const scc::ir::FunctionType *scc::ir::Context::GetFunctionType(
+    const Type *result,
+    std::vector<const Type *> arguments,
     bool variadic)
 {
     return Get<FunctionType>(result, std::move(arguments), variadic);
@@ -173,7 +173,7 @@ scc::ir::ConstantInt *scc::ir::Context::GetIntN(const uint64_t bit_width, const 
     return GetInt(GetIntNType(bit_width), value);
 }
 
-scc::ir::ConstantInt *scc::ir::Context::GetInt(IntType *type, const uint64_t value)
+scc::ir::ConstantInt *scc::ir::Context::GetInt(const IntType *type, const uint64_t value)
 {
     const auto mask = ~uint64_t() >> (64 - type->GetBitWidth());
     return Get<ConstantInt>(type, value & mask);
@@ -200,7 +200,7 @@ scc::ir::ConstantFloat *scc::ir::Context::GetFloatN(const uint64_t bit_width, co
     return GetFloat(GetFloatNType(bit_width), value);
 }
 
-scc::ir::ConstantFloat *scc::ir::Context::GetFloat(FloatType *type, float64_t value)
+scc::ir::ConstantFloat *scc::ir::Context::GetFloat(const FloatType *type, float64_t value)
 {
     return Get<ConstantFloat>(type, value);
 }
@@ -221,7 +221,7 @@ scc::ir::ConstantArray *scc::ir::Context::GetArray(std::vector<Constant *> eleme
     return Get<ConstantArray>(GetArrayType(element_type, elements.size()), std::move(elements));
 }
 
-scc::ir::ConstantArray *scc::ir::Context::GetArray(ArrayType *type, std::vector<Constant *> elements)
+scc::ir::ConstantArray *scc::ir::Context::GetArray(const ArrayType *type, std::vector<Constant *> elements)
 {
     Assert(
         elements.size() != type->GetElementCount(),
@@ -267,7 +267,7 @@ scc::ir::ConstantVector *scc::ir::Context::GetVector(std::vector<Constant *> ele
     return Get<ConstantVector>(GetVectorType(element_type, elements.size()), std::move(elements));
 }
 
-scc::ir::ConstantVector *scc::ir::Context::GetVector(VectorType *type, std::vector<Constant *> elements)
+scc::ir::ConstantVector *scc::ir::Context::GetVector(const VectorType *type, std::vector<Constant *> elements)
 {
     Assert(
         elements.size() != type->GetElementCount(),
@@ -289,7 +289,7 @@ scc::ir::ConstantVector *scc::ir::Context::GetVector(VectorType *type, std::vect
 
 scc::ir::ConstantStruct *scc::ir::Context::GetStruct(std::vector<Constant *> elements)
 {
-    std::vector<Type *> element_types(elements.size());
+    std::vector<const Type *> element_types(elements.size());
 
     for (size_t i = 0; i < elements.size(); ++i)
         element_types[i] = elements[i]->GetType();
@@ -297,7 +297,7 @@ scc::ir::ConstantStruct *scc::ir::Context::GetStruct(std::vector<Constant *> ele
     return Get<ConstantStruct>(GetStructType(std::move(element_types)), std::move(elements));
 }
 
-scc::ir::ConstantStruct *scc::ir::Context::GetStruct(StructType *type, std::vector<Constant *> elements)
+scc::ir::ConstantStruct *scc::ir::Context::GetStruct(const StructType *type, std::vector<Constant *> elements)
 {
     Assert(
         elements.size() != type->GetElementCount(),

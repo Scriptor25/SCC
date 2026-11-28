@@ -6,13 +6,13 @@
 
 #include <scc/assert.hpp>
 
-scc::ir::Function::Function(FunctionType *type, std::string name)
+scc::ir::Function::Function(const FunctionType *type, std::string name)
     : Global(type, std::move(name))
 {
     m_Result = type->GetResult();
     m_Variadic = type->IsVariadic();
 
-    for (auto *argument : *type)
+    for (const auto *argument : *type)
         m_Arguments.push_back(std::make_unique<Argument>(argument));
 }
 
@@ -36,7 +36,7 @@ scc::ir::Function::~Function()
     m_Arguments.clear();
 }
 
-scc::ir::Type *scc::ir::Function::GetResult() const
+const scc::ir::Type *scc::ir::Function::GetResult() const
 {
     return m_Result;
 }
@@ -116,7 +116,7 @@ scc::ir::Block *scc::ir::Function::FindBlock(const std::string &name) const
     return {};
 }
 
-scc::ir::Value *scc::ir::Function::CreateEmpty(Type *type, std::string name)
+scc::ir::Value *scc::ir::Function::CreateEmpty(const Type *type, std::string name)
 {
     auto value = std::make_unique<EmptyValue>(type, std::move(name));
     auto *ptr = value.get();

@@ -42,7 +42,7 @@ namespace scc::cc
         [[nodiscard]] bool IsFunction() const;
 
         [[nodiscard]] virtual size_t GetBitWidth(Context &context) const = 0;
-        [[nodiscard]] virtual ir::Type *Generate(Builder &builder) const = 0;
+        [[nodiscard]] virtual const ir::Type *Generate(Builder &builder) const = 0;
 
         [[nodiscard]] virtual const Type *Decay(Context &context) const = 0;
 
@@ -54,7 +54,7 @@ namespace scc::cc
         explicit VoidType();
 
         [[nodiscard]] size_t GetBitWidth(Context &context) const override;
-        [[nodiscard]] ir::VoidType *Generate(Builder &builder) const override;
+        [[nodiscard]] const ir::VoidType *Generate(Builder &builder) const override;
 
         [[nodiscard]] const Type *Decay(Context &context) const override;
     };
@@ -80,7 +80,7 @@ namespace scc::cc
         explicit IntegerType(IntegerKind kind);
 
         [[nodiscard]] size_t GetBitWidth(Context &context) const override;
-        [[nodiscard]] ir::IntType *Generate(Builder &builder) const override;
+        [[nodiscard]] const ir::IntType *Generate(Builder &builder) const override;
 
         [[nodiscard]] const Type *Decay(Context &context) const override;
 
@@ -104,7 +104,7 @@ namespace scc::cc
         explicit FloatingPointType(FloatingPointKind kind);
 
         [[nodiscard]] size_t GetBitWidth(Context &context) const override;
-        [[nodiscard]] ir::FloatType *Generate(Builder &builder) const override;
+        [[nodiscard]] const ir::FloatType *Generate(Builder &builder) const override;
 
         [[nodiscard]] const Type *Decay(Context &context) const override;
 
@@ -130,7 +130,7 @@ namespace scc::cc
         explicit StructType(std::string name, std::vector<StructElement> elements);
 
         [[nodiscard]] size_t GetBitWidth(Context &context) const override;
-        [[nodiscard]] ir::StructType *Generate(Builder &builder) const override;
+        [[nodiscard]] const ir::StructType *Generate(Builder &builder) const override;
 
         [[nodiscard]] const Type *Decay(Context &context) const override;
 
@@ -153,7 +153,7 @@ namespace scc::cc
         explicit UnionType(std::string name, std::vector<UnionElement> elements);
 
         [[nodiscard]] size_t GetBitWidth(Context &context) const override;
-        [[nodiscard]] ir::ArrayType *Generate(Builder &builder) const override;
+        [[nodiscard]] const ir::ArrayType *Generate(Builder &builder) const override;
 
         [[nodiscard]] const Type *Decay(Context &context) const override;
 
@@ -176,7 +176,7 @@ namespace scc::cc
         explicit EnumType(std::string name, std::vector<EnumElement> elements);
 
         [[nodiscard]] size_t GetBitWidth(Context &context) const override;
-        [[nodiscard]] ir::IntType *Generate(Builder &builder) const override;
+        [[nodiscard]] const ir::IntType *Generate(Builder &builder) const override;
 
         [[nodiscard]] const Type *Decay(Context &context) const override;
 
@@ -192,7 +192,7 @@ namespace scc::cc
         explicit PointerType(QualifiedType element);
 
         [[nodiscard]] size_t GetBitWidth(Context &context) const override;
-        [[nodiscard]] ir::PointerType *Generate(Builder &builder) const override;
+        [[nodiscard]] const ir::PointerType *Generate(Builder &builder) const override;
 
         [[nodiscard]] const Type *Decay(Context &context) const override;
 
@@ -206,7 +206,7 @@ namespace scc::cc
             size_t count);
 
         [[nodiscard]] size_t GetBitWidth(Context &context) const override;
-        [[nodiscard]] ir::ArrayType *Generate(Builder &builder) const override;
+        [[nodiscard]] const ir::ArrayType *Generate(Builder &builder) const override;
 
         [[nodiscard]] const Type *Decay(Context &context) const override;
 
@@ -222,7 +222,7 @@ namespace scc::cc
             bool variadic);
 
         [[nodiscard]] size_t GetBitWidth(Context &context) const override;
-        [[nodiscard]] ir::FunctionType *Generate(Builder &builder) const override;
+        [[nodiscard]] const ir::FunctionType *Generate(Builder &builder) const override;
 
         [[nodiscard]] const Type *Decay(Context &context) const override;
 

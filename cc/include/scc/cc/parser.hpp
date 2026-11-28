@@ -118,7 +118,10 @@ namespace scc::cc
 
         [[nodiscard]] toolkit::result<NodePtr> ParseNode();
 
-        [[nodiscard]] toolkit::result<NodePtr> ParseFunctionNode(bool is_extern, QualifiedType result, std::string name);
+        [[nodiscard]] toolkit::result<NodePtr> ParseFunctionNode(
+            bool is_extern,
+            QualifiedType result,
+            std::string name);
         [[nodiscard]] toolkit::result<NodePtr> ParseVariableNode(bool is_extern, QualifiedType type, std::string name);
 
         [[nodiscard]] toolkit::result<NodePtr> ParseTypeDefNode();

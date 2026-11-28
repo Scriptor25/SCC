@@ -36,7 +36,7 @@ void scc::ir::Parser::Parse()
 
             Expect(TokenType::Other, "=");
 
-            auto *type = ParseType();
+            const auto *type = ParseType();
             auto *value = ParseConstant(type);
 
             m_Module.CreateVariable(type, std::move(name), value);
@@ -56,7 +56,7 @@ void scc::ir::Parser::Parse()
 
             auto variadic = false;
 
-            std::vector<Type *> arguments;
+            std::vector<const Type *> arguments;
             std::vector<std::string> labels;
 
             Expect(TokenType::Other, "(");
@@ -425,12 +425,12 @@ scc::ir::Token scc::ir::Parser::Expect(const TokenType type, const std::string_v
     return Skip();
 }
 
-scc::ir::Type *scc::ir::Parser::ParseType()
+const scc::ir::Type *scc::ir::Parser::ParseType()
 {
-    Type *base;
+    const Type *base;
     if (Skip(TokenType::Other, "["))
     {
-        auto *element = ParseType();
+        const auto *element = ParseType();
 
         Expect(TokenType::Identifier, "x");
 
@@ -442,7 +442,7 @@ scc::ir::Type *scc::ir::Parser::ParseType()
     }
     else if (Skip(TokenType::Other, "<"))
     {
-        auto *element = ParseType();
+        const auto *element = ParseType();
 
         Expect(TokenType::Identifier, "x");
 
@@ -454,7 +454,7 @@ scc::ir::Type *scc::ir::Parser::ParseType()
     }
     else if (Skip(TokenType::Other, "{"))
     {
-        std::vector<Type *> elements;
+        std::vector<const Type *> elements;
 
         while (!At(TokenType::Other, "}"))
         {
@@ -496,7 +496,7 @@ scc::ir::Type *scc::ir::Parser::ParseType()
     {
         auto variadic = false;
 
-        std::vector<Type *> arguments;
+        std::vector<const Type *> arguments;
 
         while (!At(TokenType::Other, ")"))
         {
@@ -520,7 +520,7 @@ scc::ir::Type *scc::ir::Parser::ParseType()
     return base;
 }
 
-scc::ir::Constant *scc::ir::Parser::ParseConstant(Type *type)
+scc::ir::Constant *scc::ir::Parser::ParseConstant(const Type *type)
 {
     if (At(TokenType::String))
     {
@@ -528,12 +528,12 @@ scc::ir::Constant *scc::ir::Parser::ParseConstant(Type *type)
 
         Assert(type->GetKind() == Kind::Array, "invalid value for non-array type");
 
-        const auto *array_type = dynamic_cast<ArrayType *>(type);
+        const auto *array_type = dynamic_cast<const ArrayType *>(type);
         auto *element_type = array_type->GetElement();
 
         Assert(element_type->GetKind() == Kind::Int, "invalid value for non-int array type");
 
-        const auto *int_type = dynamic_cast<IntType *>(element_type);
+        const auto *int_type = dynamic_cast<const IntType *>(element_type);
 
         Assert(int_type->GetBitWidth() == 8, "invalid value for non-8-bit int array type");
 
@@ -547,10 +547,10 @@ scc::ir::Constant *scc::ir::Parser::ParseConstant(Type *type)
         switch (type->GetKind())
         {
         case Kind::Int:
-            return m_Builder.GetContext().GetInt(dynamic_cast<IntType *>(type), value);
+            return m_Builder.GetContext().GetInt(dynamic_cast<const IntType *>(type), value);
         case Kind::Float:
         {
-            switch (auto *float_type = dynamic_cast<FloatType *>(type); float_type->GetBitWidth())
+            switch (auto *float_type = dynamic_cast<const FloatType *>(type); float_type->GetBitWidth())
             {
             case 32:
             {
@@ -578,7 +578,7 @@ scc::ir::Constant *scc::ir::Parser::ParseConstant(Type *type)
         switch (type->GetKind())
         {
         case Kind::Float:
-            return m_Builder.GetContext().GetFloat(dynamic_cast<FloatType *>(type), value);
+            return m_Builder.GetContext().GetFloat(dynamic_cast<const FloatType *>(type), value);
 
         default:
             Error("invalid value for type {}", type);
@@ -588,7 +588,7 @@ scc::ir::Constant *scc::ir::Parser::ParseConstant(Type *type)
     Error("unexpected token");
 }
 
-scc::ir::Value *scc::ir::Parser::ParseValue(Type *type)
+scc::ir::Value *scc::ir::Parser::ParseValue(const Type *type)
 {
     if (Skip(TokenType::Other, "%"))
     {
@@ -649,7 +649,7 @@ scc::ir::Instruction *scc::ir::Parser::ParseInstruction()
     if (At(TokenType::Identifier, StringToFOperator | std::views::keys))
         return ParseFOperatorInstruction(std::move(name));
 
-    auto *type = ParseType();
+    const auto *type = ParseType();
 
     if (At(TokenType::Identifier, "load"))
         return ParseLoadInstruction(std::move(name), type);
@@ -725,7 +725,7 @@ scc::ir::Instruction *scc::ir::Parser::ParseStoreInstruction()
     return m_Builder.CreateStore(pointer, element, is_volatile);
 }
 
-scc::ir::Instruction *scc::ir::Parser::ParseLoadInstruction(std::string name, Type *type)
+scc::ir::Instruction *scc::ir::Parser::ParseLoadInstruction(std::string name, const Type *type)
 {
     Expect(TokenType::Identifier, "load");
 
@@ -828,7 +828,7 @@ scc::ir::Instruction *scc::ir::Parser::ParseCallInstruction(std::string name)
     auto *type = ParseType();
     Assert(type->GetKind() == Kind::Function, "type {} is not a kind of function", type);
 
-    auto *function_type = dynamic_cast<FunctionType *>(type);
+    const auto *function_type = dynamic_cast<const FunctionType *>(type);
     const auto argument_count = function_type->GetArgumentCount();
 
     auto *callee = ParseValue(m_Context.GetPointerType());
@@ -880,7 +880,7 @@ scc::ir::Instruction *scc::ir::Parser::ParseElementInstruction(std::string name)
         std::move(name));
 }
 
-scc::ir::Instruction *scc::ir::Parser::ParsePhiInstruction(std::string name, Type *type)
+scc::ir::Instruction *scc::ir::Parser::ParsePhiInstruction(std::string name, const Type *type)
 {
     Expect(TokenType::Identifier, "phi");
 
@@ -926,7 +926,7 @@ scc::ir::Instruction *scc::ir::Parser::ParseAllocInstruction(std::string name)
     return m_Builder.CreateAlloc(type, 1, std::move(name));
 }
 
-scc::ir::Instruction *scc::ir::Parser::ParseCastInstruction(std::string name, Type *type)
+scc::ir::Instruction *scc::ir::Parser::ParseCastInstruction(std::string name, const Type *type)
 {
     Expect(TokenType::Identifier, "cast");
 

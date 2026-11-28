@@ -2,7 +2,7 @@
 
 #include <scc/assert.hpp>
 
-scc::ir::Variable::Variable(Type *type, std::string name, Constant *initializer)
+scc::ir::Variable::Variable(const Type *type, std::string name, Constant *initializer)
     : Global(type, std::move(name)),
       m_Initializer(initializer)
 {

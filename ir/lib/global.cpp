@@ -3,7 +3,7 @@
 
 #include <scc/assert.hpp>
 
-scc::ir::Global::Global(Type *type, std::string name)
+scc::ir::Global::Global(const Type *type, std::string name)
     : Constant(type->GetContext().GetPointerType()),
       m_Name(std::move(name))
 {

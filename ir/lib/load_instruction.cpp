@@ -6,11 +6,11 @@
 #include <ostream>
 
 scc::ir::LoadInstruction::LoadInstruction(
-    Type *type,
+    const Type *type,
     Block *block,
     std::string name,
     Value *pointer,
-    bool is_volatile)
+    const bool is_volatile)
     : Instruction(type, block, std::move(name)),
       m_Pointer(pointer),
       m_Volatile(is_volatile)

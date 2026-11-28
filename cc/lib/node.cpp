@@ -723,12 +723,12 @@ const scc::cc::Value *scc::cc::UnaryExpressionNode::GenerateValue(Builder &build
         ir::Value *value;
         if (type->IsInteger())
         {
-            auto *zero = builder.GetIRContext().GetInt(dynamic_cast<ir::IntType *>(operand_type), 0);
+            auto *zero = builder.GetIRContext().GetInt(dynamic_cast<const ir::IntType *>(operand_type), 0);
             value = builder.GetIRBuilder().CreateIOperatorSUB(operand_type, { zero, operand_value });
         }
         else if (type->IsFloatingPoint())
         {
-            auto *zero = builder.GetIRContext().GetFloat(dynamic_cast<ir::FloatType *>(operand_type), 0.0);
+            auto *zero = builder.GetIRContext().GetFloat(dynamic_cast<const ir::FloatType *>(operand_type), 0.0);
             value = builder.GetIRBuilder().CreateFOperatorSUB(operand_type, { zero, operand_value });
         }
         else
@@ -769,9 +769,9 @@ const scc::cc::Value *scc::cc::UnaryExpressionNode::GenerateValue(Builder &build
         {
             ir::Value *one;
             if (type->IsInteger())
-                one = builder.GetIRContext().GetInt(dynamic_cast<ir::IntType *>(operand_type), 1);
+                one = builder.GetIRContext().GetInt(dynamic_cast<const ir::IntType *>(operand_type), 1);
             else if (type->IsFloatingPoint())
-                one = builder.GetIRContext().GetFloat(dynamic_cast<ir::FloatType *>(operand_type), 1.0);
+                one = builder.GetIRContext().GetFloat(dynamic_cast<const ir::FloatType *>(operand_type), 1.0);
             else
                 Error("TODO");
 
@@ -802,9 +802,9 @@ const scc::cc::Value *scc::cc::UnaryExpressionNode::GenerateValue(Builder &build
         {
             ir::Value *one;
             if (type->IsInteger())
-                one = builder.GetIRContext().GetInt(dynamic_cast<ir::IntType *>(operand_type), 1);
+                one = builder.GetIRContext().GetInt(dynamic_cast<const ir::IntType *>(operand_type), 1);
             else if (type->IsFloatingPoint())
-                one = builder.GetIRContext().GetFloat(dynamic_cast<ir::FloatType *>(operand_type), 1.0);
+                one = builder.GetIRContext().GetFloat(dynamic_cast<const ir::FloatType *>(operand_type), 1.0);
             else
                 Error("TODO");
 

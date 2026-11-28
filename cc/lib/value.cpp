@@ -50,7 +50,7 @@ scc::cc::LValue::LValue(const QualifiedType type, ir::Value *ptr)
 
 scc::ir::Value *scc::cc::LValue::Load(Builder &builder, const bool is_volatile) const
 {
-    auto *element_type = Ty->Generate(builder);
+    const auto *element_type = Ty->Generate(builder);
 
     return builder.GetIRBuilder().CreateLoad(element_type, Ptr, is_volatile);
 }

@@ -3,7 +3,7 @@
 
 #include <scc/assert.hpp>
 
-scc::ir::ConstantInt::ConstantInt(IntType *type, const uint64_t value)
+scc::ir::ConstantInt::ConstantInt(const IntType *type, const uint64_t value)
     : Constant(type),
       m_Value(value)
 {

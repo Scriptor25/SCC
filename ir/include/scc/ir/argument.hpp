@@ -11,8 +11,8 @@ namespace scc::ir
     class Argument : public Value
     {
     public:
-        explicit Argument(Type *type);
-        explicit Argument(Type *type, std::string name);
+        explicit Argument(const Type *type);
+        explicit Argument(const Type *type, std::string name);
 
         std::ostream &Print(std::ostream &stream) const override;
         std::ostream &PrintOperand(std::ostream &stream, bool print_type) const override;

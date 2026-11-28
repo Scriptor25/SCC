@@ -290,8 +290,8 @@ toolkit::result<scc::as::OperandPtr> scc::as::Parser::Evaluate(
     const std::vector<OperandPtr> &operands) const
 {
     static const std::unordered_map<std::string, toolkit::result<OperandPtr>(*)(
-        const EvaluationContext &,
-        const std::vector<OperandPtr> &)> map
+                                        const EvaluationContext &,
+                                        const std::vector<OperandPtr> &)> map
     {
         { ".set", directive_set },
         { ".add", directive_add },
@@ -318,7 +318,7 @@ toolkit::result<scc::as::OperandPtr> scc::as::Parser::Evaluate(
     return it->second(
         {
             .Target = m_Platform,
-            .S = m_Section,
+            .S      = m_Section,
         },
         operands);
 }

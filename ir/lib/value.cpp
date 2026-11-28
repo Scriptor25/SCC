@@ -5,7 +5,7 @@
 #include <scc/assert.hpp>
 #include <scc/platform.hpp>
 
-scc::ir::Value::Value(Type *type)
+scc::ir::Value::Value(const Type *type)
     : m_Type(type)
 {
 }
@@ -73,7 +73,7 @@ size_t scc::ir::Value::GetUseCount() const
     return m_Uses.size();
 }
 
-scc::ir::Type *scc::ir::Value::GetType() const
+const scc::ir::Type *scc::ir::Value::GetType() const
 {
     return m_Type;
 }

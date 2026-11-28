@@ -2,7 +2,11 @@
 
 #include <scc/assert.hpp>
 
-scc::ir::NotNullInstruction::NotNullInstruction(Type *type, Block *block, std::string name, Value *value)
+scc::ir::NotNullInstruction::NotNullInstruction(
+    const Type *type,
+    Block *block,
+    std::string name,
+    Value *value)
     : Instruction(type, block, std::move(name)),
       m_Value(value)
 {

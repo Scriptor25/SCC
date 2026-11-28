@@ -7,7 +7,7 @@ namespace scc::ir
     class User : public Value
     {
     public:
-        explicit User(Type *type);
+        explicit User(const Type *type);
 
         virtual void DropAll();
         virtual void Replace(Value *value, Value *with);

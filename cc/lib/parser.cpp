@@ -92,7 +92,7 @@ toolkit::result<scc::cc::NodePtr> scc::cc::Parser::ParseFunctionNode(
 
         arguments.push_back(
             {
-                .Ty = argument_type,
+                .Ty   = argument_type,
                 .Name = std::move(argument_name),
             });
     }
@@ -421,7 +421,7 @@ toolkit::result<scc::cc::StatementNodePtr> scc::cc::Parser::ParseVariableStateme
         elements.push_back(
             {
                 .Name = std::move(name),
-                .Val = std::move(val),
+                .Val  = std::move(val),
             });
     }
     while (Skip(TokenType::Comma));
@@ -520,9 +520,9 @@ toolkit::result<scc::cc::ExpressionNodePtr> scc::cc::Parser::ParseBinaryExpressi
             const auto after = after_it->second;
 
             if (auto res =
-                    ParseBinaryExpressionNode(
-                        std::move(right),
-                        before.Precedence + (after.Precedence > before.Precedence ? 1 : 0)) >> right; !res)
+                ParseBinaryExpressionNode(
+                    std::move(right),
+                    before.Precedence + (after.Precedence > before.Precedence ? 1 : 0)) >> right; !res)
                 return res;
         }
 
@@ -765,7 +765,7 @@ toolkit::result<scc::cc::QualifiedType> scc::cc::Parser::ParseType()
             if (Skip(TokenType::RightBracket))
                 aggregate = QualifiedType
                 {
-                    .Base = m_Context.GetArrayType(aggregate),
+                    .Base  = m_Context.GetArrayType(aggregate),
                     .Const = constness,
                 };
             else
@@ -776,7 +776,7 @@ toolkit::result<scc::cc::QualifiedType> scc::cc::Parser::ParseType()
 
                 aggregate = QualifiedType
                 {
-                    .Base = m_Context.GetArrayType(aggregate, count),
+                    .Base  = m_Context.GetArrayType(aggregate, count),
                     .Const = constness,
                 };
 
@@ -798,7 +798,7 @@ toolkit::result<scc::cc::QualifiedType> scc::cc::Parser::ParseType()
 
             aggregate = QualifiedType
             {
-                .Base = m_Context.GetPointerType(aggregate),
+                .Base  = m_Context.GetPointerType(aggregate),
                 .Const = constness,
             };
             continue;
@@ -844,7 +844,7 @@ toolkit::result<scc::cc::QualifiedType> scc::cc::Parser::ParseBaseType()
 
             return QualifiedType
             {
-                .Base = type.Base,
+                .Base  = type.Base,
                 .Const = constness,
             };
         }
@@ -860,7 +860,7 @@ toolkit::result<scc::cc::QualifiedType> scc::cc::Parser::ParseBaseType()
 
         return QualifiedType
         {
-            .Base = m_Context.GetVoidType(),
+            .Base  = m_Context.GetVoidType(),
             .Const = constness,
         };
     }
@@ -876,7 +876,7 @@ toolkit::result<scc::cc::QualifiedType> scc::cc::Parser::ParseBaseType()
 
         return QualifiedType
         {
-            .Base = m_Context.GetBooleanType(),
+            .Base  = m_Context.GetBooleanType(),
             .Const = constness,
         };
     }
@@ -1110,7 +1110,7 @@ toolkit::result<scc::cc::QualifiedType> scc::cc::Parser::ParseBaseType()
     if (type)
         return QualifiedType
         {
-            .Base = type,
+            .Base  = type,
             .Const = constness,
         };
 
@@ -1137,7 +1137,7 @@ toolkit::result<scc::cc::QualifiedType> scc::cc::Parser::ParseStructType(bool co
 
         return QualifiedType
         {
-            .Base = m_Context.GetStructType(std::move(name)),
+            .Base  = m_Context.GetStructType(std::move(name)),
             .Const = constness,
         };
     }
@@ -1168,7 +1168,7 @@ toolkit::result<scc::cc::QualifiedType> scc::cc::Parser::ParseStructType(bool co
 
         elements.push_back(
             {
-                .Ty = element_type,
+                .Ty   = element_type,
                 .Name = std::move(element_name),
                 .Bits = element_bits,
             });
@@ -1192,7 +1192,7 @@ toolkit::result<scc::cc::QualifiedType> scc::cc::Parser::ParseStructType(bool co
 
     return QualifiedType
     {
-        .Base = type,
+        .Base  = type,
         .Const = constness,
     };
 }
@@ -1217,7 +1217,7 @@ toolkit::result<scc::cc::QualifiedType> scc::cc::Parser::ParseUnionType(bool con
 
         return QualifiedType
         {
-            .Base = m_Context.GetUnionType(std::move(name)),
+            .Base  = m_Context.GetUnionType(std::move(name)),
             .Const = constness,
         };
     }
@@ -1238,7 +1238,7 @@ toolkit::result<scc::cc::QualifiedType> scc::cc::Parser::ParseUnionType(bool con
 
         elements.push_back(
             {
-                .Ty = element_type,
+                .Ty   = element_type,
                 .Name = std::move(element_name),
             });
     }
@@ -1261,7 +1261,7 @@ toolkit::result<scc::cc::QualifiedType> scc::cc::Parser::ParseUnionType(bool con
 
     return QualifiedType
     {
-        .Base = type,
+        .Base  = type,
         .Const = constness,
     };
 }
@@ -1286,7 +1286,7 @@ toolkit::result<scc::cc::QualifiedType> scc::cc::Parser::ParseEnumType(bool cons
 
         return QualifiedType
         {
-            .Base = m_Context.GetEnumType(std::move(name)),
+            .Base  = m_Context.GetEnumType(std::move(name)),
             .Const = constness
         };
     }
@@ -1314,7 +1314,7 @@ toolkit::result<scc::cc::QualifiedType> scc::cc::Parser::ParseEnumType(bool cons
 
         elements.push_back(
             {
-                .Name = std::move(element_name),
+                .Name  = std::move(element_name),
                 .Value = element_value,
             });
     }
@@ -1337,7 +1337,7 @@ toolkit::result<scc::cc::QualifiedType> scc::cc::Parser::ParseEnumType(bool cons
 
     return QualifiedType
     {
-        .Base = type,
+        .Base  = type,
         .Const = constness,
     };
 }
@@ -1712,8 +1712,8 @@ scc::cc::Token scc::cc::Parser::Next()
                     type = TokenType::Other;
 
                 return {
-                    .Type = type,
-                    .Raw = std::move(raw),
+                    .Type  = type,
+                    .Raw   = std::move(raw),
                     .Value = std::move(value),
                 };
             }
@@ -1757,8 +1757,8 @@ scc::cc::Token scc::cc::Parser::Next()
                 }
 
             return {
-                .Type = TokenType::Operator,
-                .Raw = std::move(raw),
+                .Type  = TokenType::Operator,
+                .Raw   = std::move(raw),
                 .Value = std::move(value),
             };
 
@@ -1777,8 +1777,8 @@ scc::cc::Token scc::cc::Parser::Next()
                 type = TokenType::Identifier;
 
             return {
-                .Type = type,
-                .Raw = std::move(raw),
+                .Type  = type,
+                .Raw   = std::move(raw),
                 .Value = std::move(value),
             };
         }
@@ -1805,8 +1805,8 @@ scc::cc::Token scc::cc::Parser::Next()
                     Error("failed to parse floating point value: {}", res.error());
 
                 return {
-                    .Type = TokenType::FloatingPoint,
-                    .Raw = std::move(raw),
+                    .Type               = TokenType::FloatingPoint,
+                    .Raw                = std::move(raw),
                     .FloatingPointValue = val,
                 };
             }
@@ -1816,8 +1816,8 @@ scc::cc::Token scc::cc::Parser::Next()
                 Error("failed to parse integer value: {}", res.error());
 
             return {
-                .Type = TokenType::Integer,
-                .Raw = std::move(raw),
+                .Type         = TokenType::Integer,
+                .Raw          = std::move(raw),
                 .IntegerValue = val,
             };
         }
@@ -1837,8 +1837,8 @@ scc::cc::Token scc::cc::Parser::Next()
                 Error("character delimiters must only encapsulate a single character or escape sequence.");
 
             return {
-                .Type = TokenType::Integer,
-                .Raw = std::move(raw),
+                .Type         = TokenType::Integer,
+                .Raw          = std::move(raw),
                 .IntegerValue = static_cast<uint64_t>(value.front()),
             };
 
@@ -1853,8 +1853,8 @@ scc::cc::Token scc::cc::Parser::Next()
 
             m_Buffer = push();
             return {
-                .Type = TokenType::String,
-                .Raw = std::move(raw),
+                .Type  = TokenType::String,
+                .Raw   = std::move(raw),
                 .Value = std::move(value),
             };
         }
@@ -1862,6 +1862,6 @@ scc::cc::Token scc::cc::Parser::Next()
 
     return {
         .Type = TokenType::None,
-        .Raw = std::move(raw),
+        .Raw  = std::move(raw),
     };
 }

@@ -5,7 +5,7 @@
 #include <ostream>
 
 scc::ir::StoreInstruction::StoreInstruction(
-    Type *type,
+    const Type *type,
     Block *block,
     Value *pointer,
     Value *value,

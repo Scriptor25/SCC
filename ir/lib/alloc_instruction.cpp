@@ -6,10 +6,10 @@
 #include <ostream>
 
 scc::ir::AllocInstruction::AllocInstruction(
-    PointerType *type,
+    const PointerType *type,
     Block *block,
     std::string name,
-    Type *element_type,
+    const Type *element_type,
     const uint64_t count)
     : Instruction(type, block, std::move(name)),
       m_ElementType(element_type),

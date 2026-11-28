@@ -4,14 +4,16 @@
 
 #include <ostream>
 
-scc::ir::ReturnInstruction::ReturnInstruction(Type *type, Block *block)
+scc::ir::ReturnInstruction::ReturnInstruction(
+    const Type *type,
+    Block *block)
     : Instruction(type, block),
       m_Value()
 {
 }
 
 scc::ir::ReturnInstruction::ReturnInstruction(
-    Type *type,
+    const Type *type,
     Block *block,
     Value *value)
     : Instruction(type, block),

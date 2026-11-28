@@ -37,7 +37,7 @@ const std::unordered_map<std::string_view, scc::ir::FCompare> scc::ir::StringToF
 };
 
 scc::ir::FCompareInstruction::FCompareInstruction(
-    Type *type,
+    const Type *type,
     Block *block,
     std::string name,
     const FCompare compare,

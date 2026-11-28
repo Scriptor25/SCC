@@ -13,9 +13,9 @@ toolkit::result<scc::platform::InstructionSetArchitecture> scc::platform::riscv:
         return InstructionSetArchitecture
         {
             .Architecture = TargetArchitecture::RiscV,
-            .Endianness = TargetEndianness::LittleEndian,
-            .BitWidth = options.BitWidth,
-            .Registers = {
+            .Endianness   = TargetEndianness::LittleEndian,
+            .BitWidth     = options.BitWidth,
+            .Registers    = {
                 { 0b00000, { .Code = 0b00000, .Class = RegisterClass::Special } },
                 { 0b00001, { .Code = 0b00001, .Class = RegisterClass::Special } },
                 { 0b00010, { .Code = 0b00010, .Class = RegisterClass::Special } },

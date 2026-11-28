@@ -52,19 +52,19 @@ scc::ir::Global *scc::ir::Module::GetSymbol(const std::string &name) const
     return {};
 }
 
-scc::ir::Global *scc::ir::Module::GetOrCreateSymbol(Type *type, std::string name)
+scc::ir::Global *scc::ir::Module::GetOrCreateSymbol(const Type *type, std::string name)
 {
     if (auto *symbol = GetSymbol(name))
         return symbol;
 
-    if (auto *fn_type = dynamic_cast<FunctionType *>(type))
+    if (const auto *fn_type = dynamic_cast<const FunctionType *>(type))
         return CreateFunction(fn_type, std::move(name));
 
     return CreateVariable(type, std::move(name), {});
 }
 
 scc::ir::Variable *scc::ir::Module::CreateVariable(
-    Type *type,
+    const Type *type,
     std::string name,
     Constant *initializer)
 {
@@ -79,7 +79,7 @@ scc::ir::Variable *scc::ir::Module::CreateVariable(
     return ptr;
 }
 
-scc::ir::Function *scc::ir::Module::CreateFunction(FunctionType *type, std::string name)
+scc::ir::Function *scc::ir::Module::CreateFunction(const FunctionType *type, std::string name)
 {
     for (const auto &symbol : m_Symbols)
         Assert(symbol->GetName() != name, "function {} does already exist", name);

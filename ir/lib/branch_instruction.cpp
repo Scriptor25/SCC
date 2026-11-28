@@ -4,7 +4,7 @@
 #include <scc/assert.hpp>
 
 scc::ir::BranchInstruction::BranchInstruction(
-    Type *type,
+    const Type *type,
     Block *block,
     Value *condition,
     Block *then,

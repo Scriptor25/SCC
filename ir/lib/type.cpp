@@ -18,7 +18,7 @@ scc::ir::Kind scc::ir::Type::GetKind() const
     return m_Kind;
 }
 
-scc::ir::Type *scc::ir::Type::GetElement() const
+const scc::ir::Type *scc::ir::Type::GetElement() const
 {
     Error("type does not have a single element");
 }
@@ -28,7 +28,7 @@ size_t scc::ir::Type::GetElementCount() const
     return 0;
 }
 
-scc::ir::Type *scc::ir::Type::GetElement(const size_t index) const
+const scc::ir::Type *scc::ir::Type::GetElement(const size_t index) const
 {
     ErrorOutOfBounds(index, 0);
 }

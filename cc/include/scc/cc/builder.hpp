@@ -38,7 +38,7 @@ namespace scc::cc
         [[nodiscard]] ir::Module &GetIRModule() const;
         [[nodiscard]] ir::Builder &GetIRBuilder() const;
 
-        ir::Value *Allocate(ir::Type *type, uint64_t count, std::string name = {}) const;
+        ir::Value *Allocate(const ir::Type *type, uint64_t count, std::string name = {}) const;
 
         ir::Value *Negative(ir::Value *value) const;
 

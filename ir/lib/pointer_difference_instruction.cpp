@@ -1,12 +1,13 @@
-#include <scc/assert.hpp>
 #include <scc/ir/instruction.hpp>
 #include <scc/ir/type.hpp>
 
+#include <scc/assert.hpp>
+
 scc::ir::PointerDifferenceInstruction::PointerDifferenceInstruction(
-    Type *type,
+    const Type *type,
     Block *block,
     std::string name,
-    Type *element_type,
+    const Type *element_type,
     Value *left,
     Value *right)
     : Instruction(type, block, std::move(name)),

@@ -15,10 +15,10 @@ namespace scc::ir
     class Function : public Global
     {
     public:
-        explicit Function(FunctionType *type, std::string name);
+        explicit Function(const FunctionType *type, std::string name);
         ~Function() override;
 
-        [[nodiscard]] Type *GetResult() const;
+        [[nodiscard]] const Type *GetResult() const;
         [[nodiscard]] bool IsVariadic() const;
 
         std::ostream &Print(std::ostream &stream) const override;
@@ -31,7 +31,7 @@ namespace scc::ir
         Block *GetEntryBlock() const;
         [[nodiscard]] Block *FindBlock(const std::string &name) const;
 
-        Value *CreateEmpty(Type *type, std::string name);
+        Value *CreateEmpty(const Type *type, std::string name);
 
         [[nodiscard]] Value *FindValue(const std::string &name) const;
 
@@ -43,7 +43,7 @@ namespace scc::ir
         [[nodiscard]] std::string GenerateName() const;
 
     private:
-        Type *m_Result;
+        const Type *m_Result;
         bool m_Variadic;
 
         std::vector<std::unique_ptr<Argument>> m_Arguments;

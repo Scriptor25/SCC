@@ -40,7 +40,7 @@ namespace scc::ir
 
         void Erase(const Instruction *instruction);
 
-        Value *CreateEmpty(Type *type, std::string name) const;
+        Value *CreateEmpty(const Type *type, std::string name) const;
 
         [[nodiscard]] Value *FindValue(const std::string &name) const;
 

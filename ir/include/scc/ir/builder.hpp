@@ -40,85 +40,218 @@ namespace scc::ir
         [[nodiscard]] Block *GetInsertBlock() const;
         [[nodiscard]] Instruction *GetInsertPoint() const;
         [[nodiscard]] Function *GetInsertFunction() const;
-        [[nodiscard]] Type *GetInsertFunctionResult() const;
+        [[nodiscard]] const Type *GetInsertFunctionResult() const;
 
-        Value *CreateEmpty(Type *type, std::string name = {}) const;
+        Value *CreateEmpty(const Type *type, std::string name = {}) const;
 
         NotNullInstruction *CreateNotNull(Value *value, std::string name = {});
 
         PointerDifferenceInstruction *CreatePointerDifference(
-            Type *type,
-            Type *element_type,
+            const Type *type,
+            const Type *element_type,
             Value *left,
             Value *right,
             std::string name = {});
 
         IOperatorInstruction *CreateIOperator(
             IOperator operator_,
-            Type *type,
+            const Type *type,
             std::vector<Value *> operands,
             std::string name = {});
 
-        IOperatorInstruction *CreateIOperatorADD(Type *type, std::vector<Value *> operands, std::string name = {});
-        IOperatorInstruction *CreateIOperatorSUB(Type *type, std::vector<Value *> operands, std::string name = {});
-        IOperatorInstruction *CreateIOperatorMUL(Type *type, std::vector<Value *> operands, std::string name = {});
-        IOperatorInstruction *CreateIOperatorSDIV(Type *type, std::vector<Value *> operands, std::string name = {});
-        IOperatorInstruction *CreateIOperatorUDIV(Type *type, std::vector<Value *> operands, std::string name = {});
-        IOperatorInstruction *CreateIOperatorSREM(Type *type, std::vector<Value *> operands, std::string name = {});
-        IOperatorInstruction *CreateIOperatorUREM(Type *type, std::vector<Value *> operands, std::string name = {});
-        IOperatorInstruction *CreateIOperatorAND(Type *type, std::vector<Value *> operands, std::string name = {});
-        IOperatorInstruction *CreateIOperatorOR(Type *type, std::vector<Value *> operands, std::string name = {});
-        IOperatorInstruction *CreateIOperatorXOR(Type *type, std::vector<Value *> operands, std::string name = {});
+        IOperatorInstruction *CreateIOperatorADD(
+            const Type *type,
+            std::vector<Value *> operands,
+            std::string name = {});
+        IOperatorInstruction *CreateIOperatorSUB(
+            const Type *type,
+            std::vector<Value *> operands,
+            std::string name = {});
+        IOperatorInstruction *CreateIOperatorMUL(
+            const Type *type,
+            std::vector<Value *> operands,
+            std::string name = {});
+        IOperatorInstruction *CreateIOperatorSDIV(
+            const Type *type,
+            std::vector<Value *> operands,
+            std::string name = {});
+        IOperatorInstruction *CreateIOperatorUDIV(
+            const Type *type,
+            std::vector<Value *> operands,
+            std::string name = {});
+        IOperatorInstruction *CreateIOperatorSREM(
+            const Type *type,
+            std::vector<Value *> operands,
+            std::string name = {});
+        IOperatorInstruction *CreateIOperatorUREM(
+            const Type *type,
+            std::vector<Value *> operands,
+            std::string name = {});
+        IOperatorInstruction *CreateIOperatorAND(
+            const Type *type,
+            std::vector<Value *> operands,
+            std::string name = {});
+        IOperatorInstruction *CreateIOperatorOR(
+            const Type *type,
+            std::vector<Value *> operands,
+            std::string name = {});
+        IOperatorInstruction *CreateIOperatorXOR(
+            const Type *type,
+            std::vector<Value *> operands,
+            std::string name = {});
 
         FOperatorInstruction *CreateFOperator(
             FOperator operator_,
-            Type *type,
+            const Type *type,
             std::vector<Value *> operands,
             std::string name = {});
 
-        FOperatorInstruction *CreateFOperatorADD(Type *type, std::vector<Value *> operands, std::string name = {});
-        FOperatorInstruction *CreateFOperatorSUB(Type *type, std::vector<Value *> operands, std::string name = {});
-        FOperatorInstruction *CreateFOperatorMUL(Type *type, std::vector<Value *> operands, std::string name = {});
-        FOperatorInstruction *CreateFOperatorDIV(Type *type, std::vector<Value *> operands, std::string name = {});
-        FOperatorInstruction *CreateFOperatorREM(Type *type, std::vector<Value *> operands, std::string name = {});
+        FOperatorInstruction *CreateFOperatorADD(
+            const Type *type,
+            std::vector<Value *> operands,
+            std::string name = {});
+        FOperatorInstruction *CreateFOperatorSUB(
+            const Type *type,
+            std::vector<Value *> operands,
+            std::string name = {});
+        FOperatorInstruction *CreateFOperatorMUL(
+            const Type *type,
+            std::vector<Value *> operands,
+            std::string name = {});
+        FOperatorInstruction *CreateFOperatorDIV(
+            const Type *type,
+            std::vector<Value *> operands,
+            std::string name = {});
+        FOperatorInstruction *CreateFOperatorREM(
+            const Type *type,
+            std::vector<Value *> operands,
+            std::string name = {});
 
         ICompareInstruction *CreateICompare(
             ICompare comparator,
-            Type *type,
+            const Type *type,
             Value *lhs,
             Value *rhs,
             std::string name = {});
 
-        ICompareInstruction *CreateICompareSLT(Type *type, Value *lhs, Value *rhs, std::string name = {});
-        ICompareInstruction *CreateICompareULT(Type *type, Value *lhs, Value *rhs, std::string name = {});
-        ICompareInstruction *CreateICompareSGT(Type *type, Value *lhs, Value *rhs, std::string name = {});
-        ICompareInstruction *CreateICompareUGT(Type *type, Value *lhs, Value *rhs, std::string name = {});
-        ICompareInstruction *CreateICompareSLE(Type *type, Value *lhs, Value *rhs, std::string name = {});
-        ICompareInstruction *CreateICompareULE(Type *type, Value *lhs, Value *rhs, std::string name = {});
-        ICompareInstruction *CreateICompareSGE(Type *type, Value *lhs, Value *rhs, std::string name = {});
-        ICompareInstruction *CreateICompareUGE(Type *type, Value *lhs, Value *rhs, std::string name = {});
-        ICompareInstruction *CreateICompareEQU(Type *type, Value *lhs, Value *rhs, std::string name = {});
-        ICompareInstruction *CreateICompareNEQ(Type *type, Value *lhs, Value *rhs, std::string name = {});
+        ICompareInstruction *CreateICompareSLT(
+            const Type *type,
+            Value *lhs,
+            Value *rhs,
+            std::string name = {});
+        ICompareInstruction *CreateICompareULT(
+            const Type *type,
+            Value *lhs,
+            Value *rhs,
+            std::string name = {});
+        ICompareInstruction *CreateICompareSGT(
+            const Type *type,
+            Value *lhs,
+            Value *rhs,
+            std::string name = {});
+        ICompareInstruction *CreateICompareUGT(
+            const Type *type,
+            Value *lhs,
+            Value *rhs,
+            std::string name = {});
+        ICompareInstruction *CreateICompareSLE(
+            const Type *type,
+            Value *lhs,
+            Value *rhs,
+            std::string name = {});
+        ICompareInstruction *CreateICompareULE(
+            const Type *type,
+            Value *lhs,
+            Value *rhs,
+            std::string name = {});
+        ICompareInstruction *CreateICompareSGE(
+            const Type *type,
+            Value *lhs,
+            Value *rhs,
+            std::string name = {});
+        ICompareInstruction *CreateICompareUGE(
+            const Type *type,
+            Value *lhs,
+            Value *rhs,
+            std::string name = {});
+        ICompareInstruction *CreateICompareEQU(
+            const Type *type,
+            Value *lhs,
+            Value *rhs,
+            std::string name = {});
+        ICompareInstruction *CreateICompareNEQ(
+            const Type *type,
+            Value *lhs,
+            Value *rhs,
+            std::string name = {});
 
         FCompareInstruction *CreateFCompare(
             FCompare comparator,
-            Type *type,
+            const Type *type,
             Value *lhs,
             Value *rhs,
             std::string name = {});
 
-        FCompareInstruction *CreateFCompareOLT(Type *type, Value *lhs, Value *rhs, std::string name = {});
-        FCompareInstruction *CreateFCompareULT(Type *type, Value *lhs, Value *rhs, std::string name = {});
-        FCompareInstruction *CreateFCompareOGT(Type *type, Value *lhs, Value *rhs, std::string name = {});
-        FCompareInstruction *CreateFCompareUGT(Type *type, Value *lhs, Value *rhs, std::string name = {});
-        FCompareInstruction *CreateFCompareOLE(Type *type, Value *lhs, Value *rhs, std::string name = {});
-        FCompareInstruction *CreateFCompareULE(Type *type, Value *lhs, Value *rhs, std::string name = {});
-        FCompareInstruction *CreateFCompareOGE(Type *type, Value *lhs, Value *rhs, std::string name = {});
-        FCompareInstruction *CreateFCompareUGE(Type *type, Value *lhs, Value *rhs, std::string name = {});
-        FCompareInstruction *CreateFCompareOEQ(Type *type, Value *lhs, Value *rhs, std::string name = {});
-        FCompareInstruction *CreateFCompareUEQ(Type *type, Value *lhs, Value *rhs, std::string name = {});
-        FCompareInstruction *CreateFCompareONE(Type *type, Value *lhs, Value *rhs, std::string name = {});
-        FCompareInstruction *CreateFCompareUNE(Type *type, Value *lhs, Value *rhs, std::string name = {});
+        FCompareInstruction *CreateFCompareOLT(
+            const Type *type,
+            Value *lhs,
+            Value *rhs,
+            std::string name = {});
+        FCompareInstruction *CreateFCompareULT(
+            const Type *type,
+            Value *lhs,
+            Value *rhs,
+            std::string name = {});
+        FCompareInstruction *CreateFCompareOGT(
+            const Type *type,
+            Value *lhs,
+            Value *rhs,
+            std::string name = {});
+        FCompareInstruction *CreateFCompareUGT(
+            const Type *type,
+            Value *lhs,
+            Value *rhs,
+            std::string name = {});
+        FCompareInstruction *CreateFCompareOLE(
+            const Type *type,
+            Value *lhs,
+            Value *rhs,
+            std::string name = {});
+        FCompareInstruction *CreateFCompareULE(
+            const Type *type,
+            Value *lhs,
+            Value *rhs,
+            std::string name = {});
+        FCompareInstruction *CreateFCompareOGE(
+            const Type *type,
+            Value *lhs,
+            Value *rhs,
+            std::string name = {});
+        FCompareInstruction *CreateFCompareUGE(
+            const Type *type,
+            Value *lhs,
+            Value *rhs,
+            std::string name = {});
+        FCompareInstruction *CreateFCompareOEQ(
+            const Type *type,
+            Value *lhs,
+            Value *rhs,
+            std::string name = {});
+        FCompareInstruction *CreateFCompareUEQ(
+            const Type *type,
+            Value *lhs,
+            Value *rhs,
+            std::string name = {});
+        FCompareInstruction *CreateFCompareONE(
+            const Type *type,
+            Value *lhs,
+            Value *rhs,
+            std::string name = {});
+        FCompareInstruction *CreateFCompareUNE(
+            const Type *type,
+            Value *lhs,
+            Value *rhs,
+            std::string name = {});
 
         DirectBranchInstruction *CreateBranch(Block *destination);
         BranchInstruction *CreateBranch(
@@ -130,16 +263,16 @@ namespace scc::ir
         ReturnInstruction *CreateReturn(Value *value);
 
         PhiInstruction *CreatePhi(
-            Type *type,
+            const Type *type,
             std::vector<std::pair<Block *, Value *>> nodes,
             std::string name = {});
 
         AllocInstruction *CreateAlloc(
-            Type *element_type,
+            const Type *element_type,
             uint64_t count = 1,
             std::string name = {});
         LoadInstruction *CreateLoad(
-            Type *type,
+            const Type *type,
             Value *pointer,
             bool is_volatile,
             std::string name = {});
@@ -149,25 +282,25 @@ namespace scc::ir
             bool is_volatile);
 
         ElementPointerInstruction *CreateElementPointer(
-            Type *element_type,
+            const Type *element_type,
             Value *pointer,
             std::vector<Value *> indices,
             std::string name = {});
 
         ElementPointerInstruction *CreateConstantElementPointer(
-            Type *element_type,
+            const Type *element_type,
             Value *pointer,
             const std::vector<int64_t> &indices,
             std::string name = {});
 
         CallInstruction *CreateCall(
-            FunctionType *function_type,
+            const FunctionType *function_type,
             Value *callee,
             std::vector<Value *> arguments,
             std::string name = {});
 
         CastInstruction *CreateCast(
-            Type *type,
+            const Type *type,
             Value *value,
             std::string name = {});
 

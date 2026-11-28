@@ -6,10 +6,10 @@
 #include <ostream>
 
 scc::ir::ElementPointerInstruction::ElementPointerInstruction(
-    Type *type,
+    const Type *type,
     Block *block,
     std::string name,
-    Type *element_type,
+    const Type *element_type,
     Value *pointer,
     std::vector<Value *> indices)
     : Instruction(type, block, std::move(name)),

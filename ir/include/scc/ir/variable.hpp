@@ -10,7 +10,7 @@ namespace scc::ir
     class Variable : public Global
     {
     public:
-        explicit Variable(Type *type, std::string name, Constant *initializer);
+        explicit Variable(const Type *type, std::string name, Constant *initializer);
 
         std::ostream &Print(std::ostream &stream) const override;
 

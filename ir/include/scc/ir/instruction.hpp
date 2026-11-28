@@ -79,8 +79,8 @@ namespace scc::ir
     class Instruction : public User
     {
     public:
-        explicit Instruction(Type *type, Block *block);
-        explicit Instruction(Type *type, Block *block, std::string name);
+        explicit Instruction(const Type *type, Block *block);
+        explicit Instruction(const Type *type, Block *block, std::string name);
 
         std::ostream &PrintOperand(std::ostream &stream, bool print_type) const override;
 
@@ -102,7 +102,7 @@ namespace scc::ir
     {
     public:
         explicit IOperatorInstruction(
-            Type *type,
+            const Type *type,
             Block *block,
             std::string name,
             IOperator operator_,
@@ -129,7 +129,7 @@ namespace scc::ir
     {
     public:
         explicit FOperatorInstruction(
-            Type *type,
+            const Type *type,
             Block *block,
             std::string name,
             FOperator operator_,
@@ -156,7 +156,7 @@ namespace scc::ir
     {
     public:
         explicit ICompareInstruction(
-            Type *type,
+            const Type *type,
             Block *block,
             std::string name,
             ICompare compare,
@@ -184,7 +184,7 @@ namespace scc::ir
     {
     public:
         explicit FCompareInstruction(
-            Type *type,
+            const Type *type,
             Block *block,
             std::string name,
             FCompare compare,
@@ -212,7 +212,7 @@ namespace scc::ir
     {
     public:
         explicit DirectBranchInstruction(
-            Type *type,
+            const Type *type,
             Block *block,
             Block *destination);
         ~DirectBranchInstruction() override;
@@ -238,7 +238,7 @@ namespace scc::ir
     {
     public:
         explicit BranchInstruction(
-            Type *type,
+            const Type *type,
             Block *block,
             Value *condition,
             Block *then,
@@ -269,10 +269,10 @@ namespace scc::ir
     {
     public:
         explicit ReturnInstruction(
-            Type *type,
+            const Type *type,
             Block *block);
         explicit ReturnInstruction(
-            Type *type,
+            const Type *type,
             Block *block,
             Value *value);
         ~ReturnInstruction() override;
@@ -296,7 +296,7 @@ namespace scc::ir
     {
     public:
         explicit PhiInstruction(
-            Type *type,
+            const Type *type,
             Block *block,
             std::string name,
             std::vector<std::pair<Block *, Value *>> nodes);
@@ -321,10 +321,10 @@ namespace scc::ir
     {
     public:
         explicit AllocInstruction(
-            PointerType *type,
+            const PointerType *type,
             Block *block,
             std::string name,
-            Type *element_type,
+            const Type *element_type,
             uint64_t count);
 
         std::ostream &Print(std::ostream &stream) const override;
@@ -334,7 +334,7 @@ namespace scc::ir
         [[nodiscard]] uint64_t GetCount() const;
 
     private:
-        Type *m_ElementType;
+        const Type *m_ElementType;
         uint64_t m_Count;
     };
 
@@ -342,7 +342,7 @@ namespace scc::ir
     {
     public:
         explicit LoadInstruction(
-            Type *type,
+            const Type *type,
             Block *block,
             std::string name,
             Value *pointer,
@@ -368,7 +368,7 @@ namespace scc::ir
     {
     public:
         explicit StoreInstruction(
-            Type *type,
+            const Type *type,
             Block *block,
             Value *pointer,
             Value *value,
@@ -395,10 +395,10 @@ namespace scc::ir
     {
     public:
         explicit ElementPointerInstruction(
-            Type *type,
+            const Type *type,
             Block *block,
             std::string name,
-            Type *element_type,
+            const Type *element_type,
             Value *pointer,
             std::vector<Value *> indices);
         ~ElementPointerInstruction() override;
@@ -415,7 +415,7 @@ namespace scc::ir
         [[nodiscard]] Value *GetIndex(size_t index) const;
 
     private:
-        Type *m_ElementType;
+        const Type *m_ElementType;
         Value *m_Pointer;
         std::vector<Value *> m_Indices;
     };
@@ -424,10 +424,10 @@ namespace scc::ir
     {
     public:
         explicit CallInstruction(
-            Type *type,
+            const Type *type,
             Block *block,
             std::string name,
-            FunctionType *function_type,
+            const FunctionType *function_type,
             Value *callee,
             std::vector<Value *> arguments);
         ~CallInstruction() override;
@@ -444,7 +444,7 @@ namespace scc::ir
         [[nodiscard]] Value *GetArgument(unsigned index) const;
 
     private:
-        FunctionType *m_FunctionType;
+        const FunctionType *m_FunctionType;
         Value *m_Callee;
         std::vector<Value *> m_Arguments;
     };
@@ -453,7 +453,7 @@ namespace scc::ir
     {
     public:
         explicit CastInstruction(
-            Type *type,
+            const Type *type,
             Block *block,
             std::string name,
             Value *value);
@@ -476,7 +476,7 @@ namespace scc::ir
     {
     public:
         explicit NotNullInstruction(
-            Type *type,
+            const Type *type,
             Block *block,
             std::string name,
             Value *value);
@@ -499,10 +499,10 @@ namespace scc::ir
     {
     public:
         explicit PointerDifferenceInstruction(
-            Type *type,
+            const Type *type,
             Block *block,
             std::string name,
-            Type *element_type,
+            const Type *element_type,
             Value *left,
             Value *right);
         ~PointerDifferenceInstruction() override;
@@ -515,7 +515,7 @@ namespace scc::ir
         std::ostream &PrintAssembly(std::ostream &stream, LoweringContext &context) const override;
 
     private:
-        Type *m_ElementType;
+        const Type *m_ElementType;
 
         Value *m_Left;
         Value *m_Right;

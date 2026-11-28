@@ -2,8 +2,8 @@
 
 scc::ir::FunctionType::FunctionType(
     Context &context,
-    Type *result,
-    std::vector<Type *> arguments,
+    const Type *result,
+    std::vector<const Type *> arguments,
     const bool variadic)
     : Type(context, Kind::Function),
       m_Result(result),
@@ -73,7 +73,7 @@ std::ostream &scc::ir::FunctionType::Print(std::ostream &stream) const
     return stream << ')';
 }
 
-scc::ir::Type *scc::ir::FunctionType::GetResult() const
+const scc::ir::Type *scc::ir::FunctionType::GetResult() const
 {
     return m_Result;
 }
@@ -83,17 +83,17 @@ size_t scc::ir::FunctionType::GetArgumentCount() const
     return m_Arguments.size();
 }
 
-scc::ir::Type *scc::ir::FunctionType::GetArgument(const size_t index) const
+const scc::ir::Type *scc::ir::FunctionType::GetArgument(const size_t index) const
 {
     return m_Arguments[index];
 }
 
-std::vector<scc::ir::Type *>::const_iterator scc::ir::FunctionType::begin() const
+std::vector<const scc::ir::Type *>::const_iterator scc::ir::FunctionType::begin() const
 {
     return m_Arguments.begin();
 }
 
-std::vector<scc::ir::Type *>::const_iterator scc::ir::FunctionType::end() const
+std::vector<const scc::ir::Type *>::const_iterator scc::ir::FunctionType::end() const
 {
     return m_Arguments.end();
 }

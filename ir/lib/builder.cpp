@@ -12,7 +12,7 @@
 #include <ranges>
 #include <strings.h>
 
-static void assert_type_match(scc::ir::Type *a, scc::ir::Type *b)
+static void assert_type_match(const scc::ir::Type *a, const scc::ir::Type *b)
 {
     scc::Assert(a == b, "type mismatch: {} != {}", a, b);
 }
@@ -39,7 +39,7 @@ scc::ir::Variable *scc::ir::Builder::CreateString(
     buffer += static_cast<char>(0);
 
     auto *initializer = m_Context.GetArray(buffer);
-    auto *type = initializer->GetType();
+    const auto *type = initializer->GetType();
 
     if (name.empty())
         name = module.GenerateSymbolName();
@@ -126,7 +126,7 @@ scc::ir::Function *scc::ir::Builder::GetInsertFunction() const
     return m_InsertBlock->GetFunction();
 }
 
-scc::ir::Type *scc::ir::Builder::GetInsertFunctionResult() const
+const scc::ir::Type *scc::ir::Builder::GetInsertFunctionResult() const
 {
     Assert(m_InsertBlock, "insert block must not be null");
 
@@ -135,7 +135,7 @@ scc::ir::Type *scc::ir::Builder::GetInsertFunctionResult() const
     return function->GetResult();
 }
 
-scc::ir::Value *scc::ir::Builder::CreateEmpty(Type *type, std::string name) const
+scc::ir::Value *scc::ir::Builder::CreateEmpty(const Type *type, std::string name) const
 {
     Assert(m_InsertBlock, "insert block must not be null");
 
@@ -160,8 +160,8 @@ scc::ir::NotNullInstruction *scc::ir::Builder::CreateNotNull(Value *value, std::
 }
 
 scc::ir::PointerDifferenceInstruction *scc::ir::Builder::CreatePointerDifference(
-    Type *type,
-    Type *element_type,
+    const Type *type,
+    const Type *element_type,
     Value *left,
     Value *right,
     std::string name)
@@ -185,7 +185,7 @@ scc::ir::PointerDifferenceInstruction *scc::ir::Builder::CreatePointerDifference
 
 scc::ir::IOperatorInstruction *scc::ir::Builder::CreateIOperator(
     IOperator operator_,
-    Type *type,
+    const Type *type,
     std::vector<Value *> operands,
     std::string name)
 {
@@ -209,7 +209,7 @@ scc::ir::IOperatorInstruction *scc::ir::Builder::CreateIOperator(
 }
 
 scc::ir::IOperatorInstruction *scc::ir::Builder::CreateIOperatorADD(
-    Type *type,
+    const Type *type,
     std::vector<Value *> operands,
     std::string name)
 {
@@ -217,7 +217,7 @@ scc::ir::IOperatorInstruction *scc::ir::Builder::CreateIOperatorADD(
 }
 
 scc::ir::IOperatorInstruction *scc::ir::Builder::CreateIOperatorSUB(
-    Type *type,
+    const Type *type,
     std::vector<Value *> operands,
     std::string name)
 {
@@ -225,7 +225,7 @@ scc::ir::IOperatorInstruction *scc::ir::Builder::CreateIOperatorSUB(
 }
 
 scc::ir::IOperatorInstruction *scc::ir::Builder::CreateIOperatorMUL(
-    Type *type,
+    const Type *type,
     std::vector<Value *> operands,
     std::string name)
 {
@@ -233,7 +233,7 @@ scc::ir::IOperatorInstruction *scc::ir::Builder::CreateIOperatorMUL(
 }
 
 scc::ir::IOperatorInstruction *scc::ir::Builder::CreateIOperatorSDIV(
-    Type *type,
+    const Type *type,
     std::vector<Value *> operands,
     std::string name)
 {
@@ -241,7 +241,7 @@ scc::ir::IOperatorInstruction *scc::ir::Builder::CreateIOperatorSDIV(
 }
 
 scc::ir::IOperatorInstruction *scc::ir::Builder::CreateIOperatorUDIV(
-    Type *type,
+    const Type *type,
     std::vector<Value *> operands,
     std::string name)
 {
@@ -249,7 +249,7 @@ scc::ir::IOperatorInstruction *scc::ir::Builder::CreateIOperatorUDIV(
 }
 
 scc::ir::IOperatorInstruction *scc::ir::Builder::CreateIOperatorSREM(
-    Type *type,
+    const Type *type,
     std::vector<Value *> operands,
     std::string name)
 {
@@ -257,7 +257,7 @@ scc::ir::IOperatorInstruction *scc::ir::Builder::CreateIOperatorSREM(
 }
 
 scc::ir::IOperatorInstruction *scc::ir::Builder::CreateIOperatorUREM(
-    Type *type,
+    const Type *type,
     std::vector<Value *> operands,
     std::string name)
 {
@@ -265,7 +265,7 @@ scc::ir::IOperatorInstruction *scc::ir::Builder::CreateIOperatorUREM(
 }
 
 scc::ir::IOperatorInstruction *scc::ir::Builder::CreateIOperatorAND(
-    Type *type,
+    const Type *type,
     std::vector<Value *> operands,
     std::string name)
 {
@@ -273,7 +273,7 @@ scc::ir::IOperatorInstruction *scc::ir::Builder::CreateIOperatorAND(
 }
 
 scc::ir::IOperatorInstruction *scc::ir::Builder::CreateIOperatorOR(
-    Type *type,
+    const Type *type,
     std::vector<Value *> operands,
     std::string name)
 {
@@ -281,7 +281,7 @@ scc::ir::IOperatorInstruction *scc::ir::Builder::CreateIOperatorOR(
 }
 
 scc::ir::IOperatorInstruction *scc::ir::Builder::CreateIOperatorXOR(
-    Type *type,
+    const Type *type,
     std::vector<Value *> operands,
     std::string name)
 {
@@ -290,7 +290,7 @@ scc::ir::IOperatorInstruction *scc::ir::Builder::CreateIOperatorXOR(
 
 scc::ir::FOperatorInstruction *scc::ir::Builder::CreateFOperator(
     FOperator operator_,
-    Type *type,
+    const Type *type,
     std::vector<Value *> operands,
     std::string name)
 {
@@ -314,7 +314,7 @@ scc::ir::FOperatorInstruction *scc::ir::Builder::CreateFOperator(
 }
 
 scc::ir::FOperatorInstruction *scc::ir::Builder::CreateFOperatorADD(
-    Type *type,
+    const Type *type,
     std::vector<Value *> operands,
     std::string name)
 {
@@ -322,7 +322,7 @@ scc::ir::FOperatorInstruction *scc::ir::Builder::CreateFOperatorADD(
 }
 
 scc::ir::FOperatorInstruction *scc::ir::Builder::CreateFOperatorSUB(
-    Type *type,
+    const Type *type,
     std::vector<Value *> operands,
     std::string name)
 {
@@ -330,7 +330,7 @@ scc::ir::FOperatorInstruction *scc::ir::Builder::CreateFOperatorSUB(
 }
 
 scc::ir::FOperatorInstruction *scc::ir::Builder::CreateFOperatorMUL(
-    Type *type,
+    const Type *type,
     std::vector<Value *> operands,
     std::string name)
 {
@@ -338,7 +338,7 @@ scc::ir::FOperatorInstruction *scc::ir::Builder::CreateFOperatorMUL(
 }
 
 scc::ir::FOperatorInstruction *scc::ir::Builder::CreateFOperatorDIV(
-    Type *type,
+    const Type *type,
     std::vector<Value *> operands,
     std::string name)
 {
@@ -346,7 +346,7 @@ scc::ir::FOperatorInstruction *scc::ir::Builder::CreateFOperatorDIV(
 }
 
 scc::ir::FOperatorInstruction *scc::ir::Builder::CreateFOperatorREM(
-    Type *type,
+    const Type *type,
     std::vector<Value *> operands,
     std::string name)
 {
@@ -355,7 +355,7 @@ scc::ir::FOperatorInstruction *scc::ir::Builder::CreateFOperatorREM(
 
 scc::ir::ICompareInstruction *scc::ir::Builder::CreateICompare(
     ICompare comparator,
-    Type *type,
+    const Type *type,
     Value *lhs,
     Value *rhs,
     std::string name)
@@ -382,7 +382,7 @@ scc::ir::ICompareInstruction *scc::ir::Builder::CreateICompare(
 }
 
 scc::ir::ICompareInstruction *scc::ir::Builder::CreateICompareSLT(
-    Type *type,
+    const Type *type,
     Value *lhs,
     Value *rhs,
     std::string name)
@@ -391,7 +391,7 @@ scc::ir::ICompareInstruction *scc::ir::Builder::CreateICompareSLT(
 }
 
 scc::ir::ICompareInstruction *scc::ir::Builder::CreateICompareULT(
-    Type *type,
+    const Type *type,
     Value *lhs,
     Value *rhs,
     std::string name)
@@ -400,7 +400,7 @@ scc::ir::ICompareInstruction *scc::ir::Builder::CreateICompareULT(
 }
 
 scc::ir::ICompareInstruction *scc::ir::Builder::CreateICompareSGT(
-    Type *type,
+    const Type *type,
     Value *lhs,
     Value *rhs,
     std::string name)
@@ -409,7 +409,7 @@ scc::ir::ICompareInstruction *scc::ir::Builder::CreateICompareSGT(
 }
 
 scc::ir::ICompareInstruction *scc::ir::Builder::CreateICompareUGT(
-    Type *type,
+    const Type *type,
     Value *lhs,
     Value *rhs,
     std::string name)
@@ -418,7 +418,7 @@ scc::ir::ICompareInstruction *scc::ir::Builder::CreateICompareUGT(
 }
 
 scc::ir::ICompareInstruction *scc::ir::Builder::CreateICompareSLE(
-    Type *type,
+    const Type *type,
     Value *lhs,
     Value *rhs,
     std::string name)
@@ -427,7 +427,7 @@ scc::ir::ICompareInstruction *scc::ir::Builder::CreateICompareSLE(
 }
 
 scc::ir::ICompareInstruction *scc::ir::Builder::CreateICompareULE(
-    Type *type,
+    const Type *type,
     Value *lhs,
     Value *rhs,
     std::string name)
@@ -436,7 +436,7 @@ scc::ir::ICompareInstruction *scc::ir::Builder::CreateICompareULE(
 }
 
 scc::ir::ICompareInstruction *scc::ir::Builder::CreateICompareSGE(
-    Type *type,
+    const Type *type,
     Value *lhs,
     Value *rhs,
     std::string name)
@@ -445,7 +445,7 @@ scc::ir::ICompareInstruction *scc::ir::Builder::CreateICompareSGE(
 }
 
 scc::ir::ICompareInstruction *scc::ir::Builder::CreateICompareUGE(
-    Type *type,
+    const Type *type,
     Value *lhs,
     Value *rhs,
     std::string name)
@@ -454,7 +454,7 @@ scc::ir::ICompareInstruction *scc::ir::Builder::CreateICompareUGE(
 }
 
 scc::ir::ICompareInstruction *scc::ir::Builder::CreateICompareEQU(
-    Type *type,
+    const Type *type,
     Value *lhs,
     Value *rhs,
     std::string name)
@@ -463,7 +463,7 @@ scc::ir::ICompareInstruction *scc::ir::Builder::CreateICompareEQU(
 }
 
 scc::ir::ICompareInstruction *scc::ir::Builder::CreateICompareNEQ(
-    Type *type,
+    const Type *type,
     Value *lhs,
     Value *rhs,
     std::string name)
@@ -473,7 +473,7 @@ scc::ir::ICompareInstruction *scc::ir::Builder::CreateICompareNEQ(
 
 scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompare(
     FCompare comparator,
-    Type *type,
+    const Type *type,
     Value *lhs,
     Value *rhs,
     std::string name)
@@ -499,62 +499,110 @@ scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompare(
         rhs);
 }
 
-scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompareOLT(Type *type, Value *lhs, Value *rhs, std::string name)
+scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompareOLT(
+    const Type *type,
+    Value *lhs,
+    Value *rhs,
+    std::string name)
 {
     return CreateFCompare(FCompare::OLT, type, lhs, rhs, std::move(name));
 }
 
-scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompareULT(Type *type, Value *lhs, Value *rhs, std::string name)
+scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompareULT(
+    const Type *type,
+    Value *lhs,
+    Value *rhs,
+    std::string name)
 {
     return CreateFCompare(FCompare::ULT, type, lhs, rhs, std::move(name));
 }
 
-scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompareOGT(Type *type, Value *lhs, Value *rhs, std::string name)
+scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompareOGT(
+    const Type *type,
+    Value *lhs,
+    Value *rhs,
+    std::string name)
 {
     return CreateFCompare(FCompare::OGT, type, lhs, rhs, std::move(name));
 }
 
-scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompareUGT(Type *type, Value *lhs, Value *rhs, std::string name)
+scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompareUGT(
+    const Type *type,
+    Value *lhs,
+    Value *rhs,
+    std::string name)
 {
     return CreateFCompare(FCompare::UGT, type, lhs, rhs, std::move(name));
 }
 
-scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompareOLE(Type *type, Value *lhs, Value *rhs, std::string name)
+scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompareOLE(
+    const Type *type,
+    Value *lhs,
+    Value *rhs,
+    std::string name)
 {
     return CreateFCompare(FCompare::OLE, type, lhs, rhs, std::move(name));
 }
 
-scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompareULE(Type *type, Value *lhs, Value *rhs, std::string name)
+scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompareULE(
+    const Type *type,
+    Value *lhs,
+    Value *rhs,
+    std::string name)
 {
     return CreateFCompare(FCompare::ULE, type, lhs, rhs, std::move(name));
 }
 
-scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompareOGE(Type *type, Value *lhs, Value *rhs, std::string name)
+scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompareOGE(
+    const Type *type,
+    Value *lhs,
+    Value *rhs,
+    std::string name)
 {
     return CreateFCompare(FCompare::OGE, type, lhs, rhs, std::move(name));
 }
 
-scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompareUGE(Type *type, Value *lhs, Value *rhs, std::string name)
+scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompareUGE(
+    const Type *type,
+    Value *lhs,
+    Value *rhs,
+    std::string name)
 {
     return CreateFCompare(FCompare::UGE, type, lhs, rhs, std::move(name));
 }
 
-scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompareOEQ(Type *type, Value *lhs, Value *rhs, std::string name)
+scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompareOEQ(
+    const Type *type,
+    Value *lhs,
+    Value *rhs,
+    std::string name)
 {
     return CreateFCompare(FCompare::OEQ, type, lhs, rhs, std::move(name));
 }
 
-scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompareUEQ(Type *type, Value *lhs, Value *rhs, std::string name)
+scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompareUEQ(
+    const Type *type,
+    Value *lhs,
+    Value *rhs,
+    std::string name)
 {
     return CreateFCompare(FCompare::UEQ, type, lhs, rhs, std::move(name));
 }
 
-scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompareONE(Type *type, Value *lhs, Value *rhs, std::string name)
+scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompareONE(
+    const Type *type,
+    Value *lhs,
+    Value *rhs,
+    std::string name)
 {
     return CreateFCompare(FCompare::ONE, type, lhs, rhs, std::move(name));
 }
 
-scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompareUNE(Type *type, Value *lhs, Value *rhs, std::string name)
+scc::ir::FCompareInstruction *scc::ir::Builder::CreateFCompareUNE(
+    const Type *type,
+    Value *lhs,
+    Value *rhs,
+    std::string name)
 {
     return CreateFCompare(FCompare::UNE, type, lhs, rhs, std::move(name));
 }
@@ -603,7 +651,7 @@ scc::ir::ReturnInstruction *scc::ir::Builder::CreateReturn(Value *value)
 }
 
 scc::ir::PhiInstruction *scc::ir::Builder::CreatePhi(
-    Type *type,
+    const Type *type,
     std::vector<std::pair<Block *, Value *>> nodes,
     std::string name)
 {
@@ -623,7 +671,7 @@ scc::ir::PhiInstruction *scc::ir::Builder::CreatePhi(
         std::move(nodes));
 }
 
-scc::ir::AllocInstruction *scc::ir::Builder::CreateAlloc(Type *element_type, uint64_t count, std::string name)
+scc::ir::AllocInstruction *scc::ir::Builder::CreateAlloc(const Type *element_type, uint64_t count, std::string name)
 {
     Assert(element_type, "element type must not be null");
     Assert(count, "count must not be 0");
@@ -640,7 +688,7 @@ scc::ir::AllocInstruction *scc::ir::Builder::CreateAlloc(Type *element_type, uin
 }
 
 scc::ir::LoadInstruction *scc::ir::Builder::CreateLoad(
-    Type *type,
+    const Type *type,
     Value *pointer,
     bool is_volatile,
     std::string name)
@@ -679,7 +727,7 @@ scc::ir::StoreInstruction *scc::ir::Builder::CreateStore(Value *pointer, Value *
 }
 
 scc::ir::ElementPointerInstruction *scc::ir::Builder::CreateElementPointer(
-    Type *element_type,
+    const Type *element_type,
     Value *pointer,
     std::vector<Value *> indices,
     std::string name)
@@ -691,7 +739,7 @@ scc::ir::ElementPointerInstruction *scc::ir::Builder::CreateElementPointer(
     auto *pointer_type = pointer->GetType();
     Assert(pointer_type->GetKind() == Kind::Pointer, "type {} is not a kind of pointer", pointer_type);
 
-    auto *type = element_type;
+    const auto *type = element_type;
 
     // first index only moves pointer over elements
     for (std::size_t i = 1; i < indices.size(); ++i)
@@ -732,7 +780,7 @@ scc::ir::ElementPointerInstruction *scc::ir::Builder::CreateElementPointer(
 }
 
 scc::ir::ElementPointerInstruction *scc::ir::Builder::CreateConstantElementPointer(
-    Type *element_type,
+    const Type *element_type,
     Value *pointer,
     const std::vector<int64_t> &indices,
     std::string name)
@@ -746,7 +794,7 @@ scc::ir::ElementPointerInstruction *scc::ir::Builder::CreateConstantElementPoint
 
     std::vector<Value *> values(indices.size());
 
-    auto *type = element_type;
+    const auto *type = element_type;
 
     // first index only moves pointer over elements
     for (size_t i = 1; i < indices.size(); ++i)
@@ -771,7 +819,7 @@ scc::ir::ElementPointerInstruction *scc::ir::Builder::CreateConstantElementPoint
 }
 
 scc::ir::CallInstruction *scc::ir::Builder::CreateCall(
-    FunctionType *function_type,
+    const FunctionType *function_type,
     Value *callee,
     std::vector<Value *> arguments,
     std::string name)
@@ -804,7 +852,7 @@ scc::ir::CallInstruction *scc::ir::Builder::CreateCall(
 }
 
 scc::ir::CastInstruction *scc::ir::Builder::CreateCast(
-    Type *type,
+    const Type *type,
     Value *value,
     std::string name)
 {

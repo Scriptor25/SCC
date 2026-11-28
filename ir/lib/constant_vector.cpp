@@ -3,7 +3,7 @@
 
 #include <scc/assert.hpp>
 
-scc::ir::ConstantVector::ConstantVector(VectorType *type, std::vector<Constant *> elements)
+scc::ir::ConstantVector::ConstantVector(const VectorType *type, std::vector<Constant *> elements)
     : Constant(type),
       m_Elements(std::move(elements))
 {

@@ -95,101 +95,101 @@ toolkit::result<scc::platform::InstructionSetArchitecture> scc::platform::x86::C
 
         constexpr OperandConstraint REG
         {
-            .Kind = OperandKind::Register,
-            .Class = RegisterClass::GeneralPurpose,
+            .Kind        = OperandKind::Register,
+            .Class       = RegisterClass::GeneralPurpose,
             .MinBitWidth = 8,
             .MaxBitWidth = 16,
         };
 
         constexpr OperandConstraint REG_AL
         {
-            .Kind = OperandKind::Register,
+            .Kind  = OperandKind::Register,
             .Class = RegisterClass::GeneralPurpose,
-            .Name = Register::X86_AL,
+            .Name  = Register::X86_AL,
         };
 
         constexpr OperandConstraint REG_AX
         {
-            .Kind = OperandKind::Register,
+            .Kind  = OperandKind::Register,
             .Class = RegisterClass::GeneralPurpose,
-            .Name = Register::X86_AX,
+            .Name  = Register::X86_AX,
         };
 
         constexpr OperandConstraint REG_CL
         {
-            .Kind = OperandKind::Register,
+            .Kind  = OperandKind::Register,
             .Class = RegisterClass::GeneralPurpose,
-            .Name = Register::X86_CL,
+            .Name  = Register::X86_CL,
         };
 
         constexpr OperandConstraint REG_DX
         {
-            .Kind = OperandKind::Register,
+            .Kind  = OperandKind::Register,
             .Class = RegisterClass::GeneralPurpose,
-            .Name = Register::X86_DX,
+            .Name  = Register::X86_DX,
         };
 
         // segment register
         constexpr OperandConstraint SREG
         {
-            .Kind = OperandKind::Register,
-            .Class = RegisterClass::Special,
+            .Kind        = OperandKind::Register,
+            .Class       = RegisterClass::Special,
             .MinBitWidth = 16,
             .MaxBitWidth = 16,
         };
 
         constexpr OperandConstraint MEM
         {
-            .Kind = OperandKind::Memory,
+            .Kind        = OperandKind::Memory,
             .MinBitWidth = 8,
             .MaxBitWidth = 16,
         };
 
         constexpr OperandConstraint IMM
         {
-            .Kind = OperandKind::Immediate,
+            .Kind        = OperandKind::Immediate,
             .MinBitWidth = 8,
             .MaxBitWidth = 16,
         };
 
         constexpr OperandConstraint IMM8
         {
-            .Kind = OperandKind::Immediate,
+            .Kind        = OperandKind::Immediate,
             .MinBitWidth = 8,
             .MaxBitWidth = 8,
         };
 
         constexpr OperandConstraint REL
         {
-            .Kind = OperandKind::Relative,
+            .Kind        = OperandKind::Relative,
             .MinBitWidth = 8,
             .MaxBitWidth = 16,
         };
 
         constexpr OperandConstraint REL8
         {
-            .Kind = OperandKind::Relative,
+            .Kind        = OperandKind::Relative,
             .MinBitWidth = 8,
             .MaxBitWidth = 8,
         };
 
         constexpr OperandConstraint SEL
         {
-            .Kind = OperandKind::Selector,
+            .Kind        = OperandKind::Selector,
             .MinBitWidth = 8,
             .MaxBitWidth = 16,
         };
 
         constexpr OperandConstraint SEL8
         {
-            .Kind = OperandKind::Selector,
+            .Kind        = OperandKind::Selector,
             .MinBitWidth = 8,
             .MaxBitWidth = 8,
         };
 
         constexpr OperandConstraint SEL16
         {
-            .Kind = OperandKind::Selector,
+            .Kind        = OperandKind::Selector,
             .MinBitWidth = 16,
             .MaxBitWidth = 16,
         };
@@ -219,85 +219,85 @@ toolkit::result<scc::platform::InstructionSetArchitecture> scc::platform::x86::C
 
                 // ADC
                 {
-                    .Name = Mnemonic::X86_ADC,
+                    .Name     = Mnemonic::X86_ADC,
                     .Operands = { REG, REG },
                 },
                 {
-                    .Name = Mnemonic::X86_ADC,
+                    .Name     = Mnemonic::X86_ADC,
                     .Operands = { REG, MEM },
                 },
                 {
-                    .Name = Mnemonic::X86_ADC,
+                    .Name     = Mnemonic::X86_ADC,
                     .Operands = { REG, IMM },
                 },
                 {
-                    .Name = Mnemonic::X86_ADC,
+                    .Name     = Mnemonic::X86_ADC,
                     .Operands = { MEM, REG },
                 },
                 {
-                    .Name = Mnemonic::X86_ADC,
+                    .Name     = Mnemonic::X86_ADC,
                     .Operands = { MEM, IMM },
                 },
 
                 // ADD
                 {
-                    .Name = Mnemonic::X86_ADD,
+                    .Name     = Mnemonic::X86_ADD,
                     .Operands = { REG, REG },
                 },
                 {
-                    .Name = Mnemonic::X86_ADD,
+                    .Name     = Mnemonic::X86_ADD,
                     .Operands = { REG, MEM },
                 },
                 {
-                    .Name = Mnemonic::X86_ADD,
+                    .Name     = Mnemonic::X86_ADD,
                     .Operands = { REG, IMM },
                 },
                 {
-                    .Name = Mnemonic::X86_ADD,
+                    .Name     = Mnemonic::X86_ADD,
                     .Operands = { MEM, REG },
                 },
                 {
-                    .Name = Mnemonic::X86_ADD,
+                    .Name     = Mnemonic::X86_ADD,
                     .Operands = { MEM, IMM },
                 },
 
                 // AND
                 {
-                    .Name = Mnemonic::X86_AND,
+                    .Name     = Mnemonic::X86_AND,
                     .Operands = { REG, REG },
                 },
                 {
-                    .Name = Mnemonic::X86_AND,
+                    .Name     = Mnemonic::X86_AND,
                     .Operands = { REG, MEM },
                 },
                 {
-                    .Name = Mnemonic::X86_AND,
+                    .Name     = Mnemonic::X86_AND,
                     .Operands = { REG, IMM },
                 },
                 {
-                    .Name = Mnemonic::X86_AND,
+                    .Name     = Mnemonic::X86_AND,
                     .Operands = { MEM, REG },
                 },
                 {
-                    .Name = Mnemonic::X86_AND,
+                    .Name     = Mnemonic::X86_AND,
                     .Operands = { MEM, IMM },
                 },
 
                 // CALL
                 {
-                    .Name = Mnemonic::X86_CALL,
+                    .Name     = Mnemonic::X86_CALL,
                     .Operands = { REL },
                 },
                 {
-                    .Name = Mnemonic::X86_CALL,
+                    .Name     = Mnemonic::X86_CALL,
                     .Operands = { REG },
                 },
                 {
-                    .Name = Mnemonic::X86_CALL,
+                    .Name     = Mnemonic::X86_CALL,
                     .Operands = { MEM },
                 },
                 {
-                    .Name = Mnemonic::X86_CALL,
+                    .Name     = Mnemonic::X86_CALL,
                     .Operands = { SEL },
                 },
 
@@ -328,23 +328,23 @@ toolkit::result<scc::platform::InstructionSetArchitecture> scc::platform::x86::C
 
                 // CMP
                 {
-                    .Name = Mnemonic::X86_CMP,
+                    .Name     = Mnemonic::X86_CMP,
                     .Operands = { REG, REG },
                 },
                 {
-                    .Name = Mnemonic::X86_CMP,
+                    .Name     = Mnemonic::X86_CMP,
                     .Operands = { REG, MEM },
                 },
                 {
-                    .Name = Mnemonic::X86_CMP,
+                    .Name     = Mnemonic::X86_CMP,
                     .Operands = { REG, IMM },
                 },
                 {
-                    .Name = Mnemonic::X86_CMP,
+                    .Name     = Mnemonic::X86_CMP,
                     .Operands = { MEM, REG },
                 },
                 {
-                    .Name = Mnemonic::X86_CMP,
+                    .Name     = Mnemonic::X86_CMP,
                     .Operands = { MEM, IMM },
                 },
 
@@ -375,21 +375,21 @@ toolkit::result<scc::platform::InstructionSetArchitecture> scc::platform::x86::C
 
                 // DEC
                 {
-                    .Name = Mnemonic::X86_DEC,
+                    .Name     = Mnemonic::X86_DEC,
                     .Operands = { REG },
                 },
                 {
-                    .Name = Mnemonic::X86_DEC,
+                    .Name     = Mnemonic::X86_DEC,
                     .Operands = { MEM },
                 },
 
                 // DIV
                 {
-                    .Name = Mnemonic::X86_DIV,
+                    .Name     = Mnemonic::X86_DIV,
                     .Operands = { REG },
                 },
                 {
-                    .Name = Mnemonic::X86_DIV,
+                    .Name     = Mnemonic::X86_DIV,
                     .Operands = { MEM },
                 },
 
@@ -405,55 +405,55 @@ toolkit::result<scc::platform::InstructionSetArchitecture> scc::platform::x86::C
 
                 // IDIV
                 {
-                    .Name = Mnemonic::X86_IDIV,
+                    .Name     = Mnemonic::X86_IDIV,
                     .Operands = { REG },
                 },
                 {
-                    .Name = Mnemonic::X86_IDIV,
+                    .Name     = Mnemonic::X86_IDIV,
                     .Operands = { MEM },
                 },
 
                 // IMUL
                 {
-                    .Name = Mnemonic::X86_IMUL,
+                    .Name     = Mnemonic::X86_IMUL,
                     .Operands = { REG },
                 },
                 {
-                    .Name = Mnemonic::X86_IMUL,
+                    .Name     = Mnemonic::X86_IMUL,
                     .Operands = { MEM },
                 },
 
                 // IN
                 {
-                    .Name = Mnemonic::X86_IN,
+                    .Name     = Mnemonic::X86_IN,
                     .Operands = { REG_AL, IMM8 },
                 },
                 {
-                    .Name = Mnemonic::X86_IN,
+                    .Name     = Mnemonic::X86_IN,
                     .Operands = { REG_AX, IMM8 },
                 },
                 {
-                    .Name = Mnemonic::X86_IN,
+                    .Name     = Mnemonic::X86_IN,
                     .Operands = { REG_AL, REG_DX },
                 },
                 {
-                    .Name = Mnemonic::X86_IN,
+                    .Name     = Mnemonic::X86_IN,
                     .Operands = { REG_AX, REG_DX },
                 },
 
                 // INC
                 {
-                    .Name = Mnemonic::X86_INC,
+                    .Name     = Mnemonic::X86_INC,
                     .Operands = { REG },
                 },
                 {
-                    .Name = Mnemonic::X86_INC,
+                    .Name     = Mnemonic::X86_INC,
                     .Operands = { MEM },
                 },
 
                 // INT
                 {
-                    .Name = Mnemonic::X86_INT,
+                    .Name     = Mnemonic::X86_INT,
                     .Operands = { IMM8 },
                 },
 
@@ -469,121 +469,121 @@ toolkit::result<scc::platform::InstructionSetArchitecture> scc::platform::x86::C
 
                 // JO
                 {
-                    .Name = Mnemonic::X86_JO,
+                    .Name     = Mnemonic::X86_JO,
                     .Operands = { REL },
                 },
 
                 // JNO
                 {
-                    .Name = Mnemonic::X86_JNO,
+                    .Name     = Mnemonic::X86_JNO,
                     .Operands = { REL },
                 },
 
                 // JC
                 {
-                    .Name = Mnemonic::X86_JC,
+                    .Name     = Mnemonic::X86_JC,
                     .Operands = { REL },
                 },
 
                 // JNC
                 {
-                    .Name = Mnemonic::X86_JNC,
+                    .Name     = Mnemonic::X86_JNC,
                     .Operands = { REL },
                 },
 
                 // JZ
                 {
-                    .Name = Mnemonic::X86_JZ,
+                    .Name     = Mnemonic::X86_JZ,
                     .Operands = { REL },
                 },
 
                 // JNZ
                 {
-                    .Name = Mnemonic::X86_JNZ,
+                    .Name     = Mnemonic::X86_JNZ,
                     .Operands = { REL },
                 },
 
                 // JNA
                 {
-                    .Name = Mnemonic::X86_JNA,
+                    .Name     = Mnemonic::X86_JNA,
                     .Operands = { REL },
                 },
 
                 // JA
                 {
-                    .Name = Mnemonic::X86_JA,
+                    .Name     = Mnemonic::X86_JA,
                     .Operands = { REL },
                 },
 
                 // JS
                 {
-                    .Name = Mnemonic::X86_JS,
+                    .Name     = Mnemonic::X86_JS,
                     .Operands = { REL },
                 },
 
                 // JNS
                 {
-                    .Name = Mnemonic::X86_JNS,
+                    .Name     = Mnemonic::X86_JNS,
                     .Operands = { REL },
                 },
 
                 // JP
                 {
-                    .Name = Mnemonic::X86_JP,
+                    .Name     = Mnemonic::X86_JP,
                     .Operands = { REL },
                 },
 
                 // JNP
                 {
-                    .Name = Mnemonic::X86_JNP,
+                    .Name     = Mnemonic::X86_JNP,
                     .Operands = { REL },
                 },
 
                 // JL
                 {
-                    .Name = Mnemonic::X86_JL,
+                    .Name     = Mnemonic::X86_JL,
                     .Operands = { REL },
                 },
 
                 // JNL
                 {
-                    .Name = Mnemonic::X86_JNL,
+                    .Name     = Mnemonic::X86_JNL,
                     .Operands = { REL },
                 },
 
                 // JLE
                 {
-                    .Name = Mnemonic::X86_JLE,
+                    .Name     = Mnemonic::X86_JLE,
                     .Operands = { REL },
                 },
 
                 // JNLE
                 {
-                    .Name = Mnemonic::X86_JNLE,
+                    .Name     = Mnemonic::X86_JNLE,
                     .Operands = { REL },
                 },
 
                 // JCXZ
                 {
-                    .Name = Mnemonic::X86_JCXZ,
+                    .Name     = Mnemonic::X86_JCXZ,
                     .Operands = { REL },
                 },
 
                 // JMP
                 {
-                    .Name = Mnemonic::X86_JMP,
+                    .Name     = Mnemonic::X86_JMP,
                     .Operands = { REL },
                 },
                 {
-                    .Name = Mnemonic::X86_JMP,
+                    .Name     = Mnemonic::X86_JMP,
                     .Operands = { REG },
                 },
                 {
-                    .Name = Mnemonic::X86_JMP,
+                    .Name     = Mnemonic::X86_JMP,
                     .Operands = { MEM },
                 },
                 {
-                    .Name = Mnemonic::X86_JMP,
+                    .Name     = Mnemonic::X86_JMP,
                     .Operands = { SEL },
                 },
 
@@ -594,19 +594,19 @@ toolkit::result<scc::platform::InstructionSetArchitecture> scc::platform::x86::C
 
                 // LDS
                 {
-                    .Name = Mnemonic::X86_LDS,
+                    .Name     = Mnemonic::X86_LDS,
                     .Operands = { REG, SEL },
                 },
 
                 // LEA
                 {
-                    .Name = Mnemonic::X86_LEA,
+                    .Name     = Mnemonic::X86_LEA,
                     .Operands = { REG, MEM },
                 },
 
                 // LES
                 {
-                    .Name = Mnemonic::X86_LES,
+                    .Name     = Mnemonic::X86_LES,
                     .Operands = { REG, SEL },
                 },
 
@@ -627,73 +627,73 @@ toolkit::result<scc::platform::InstructionSetArchitecture> scc::platform::x86::C
 
                 // LOOP
                 {
-                    .Name = Mnemonic::X86_LOOP,
+                    .Name     = Mnemonic::X86_LOOP,
                     .Operands = { REL8 },
                 },
 
                 // LOOPZ
                 {
-                    .Name = Mnemonic::X86_LOOPZ,
+                    .Name     = Mnemonic::X86_LOOPZ,
                     .Operands = { REL8 },
                 },
 
                 // LOOPNZ
                 {
-                    .Name = Mnemonic::X86_LOOPNZ,
+                    .Name     = Mnemonic::X86_LOOPNZ,
                     .Operands = { REL8 },
                 },
 
                 // MOV
                 {
-                    .Name = Mnemonic::X86_MOV,
+                    .Name     = Mnemonic::X86_MOV,
                     .Operands = { REG, REG },
                 },
                 {
-                    .Name = Mnemonic::X86_MOV,
+                    .Name     = Mnemonic::X86_MOV,
                     .Operands = { REG, MEM },
                 },
                 {
-                    .Name = Mnemonic::X86_MOV,
+                    .Name     = Mnemonic::X86_MOV,
                     .Operands = { REG, IMM },
                 },
                 {
-                    .Name = Mnemonic::X86_MOV,
+                    .Name     = Mnemonic::X86_MOV,
                     .Operands = { MEM, REG },
                 },
                 {
-                    .Name = Mnemonic::X86_MOV,
+                    .Name     = Mnemonic::X86_MOV,
                     .Operands = { MEM, IMM },
                 },
                 {
-                    .Name = Mnemonic::X86_MOV,
+                    .Name     = Mnemonic::X86_MOV,
                     .Operands = { REG, SREG },
                 },
                 {
-                    .Name = Mnemonic::X86_MOV,
+                    .Name     = Mnemonic::X86_MOV,
                     .Operands = { MEM, SREG },
                 },
                 {
-                    .Name = Mnemonic::X86_MOV,
+                    .Name     = Mnemonic::X86_MOV,
                     .Operands = { SREG, REG },
                 },
                 {
-                    .Name = Mnemonic::X86_MOV,
+                    .Name     = Mnemonic::X86_MOV,
                     .Operands = { SREG, MEM },
                 },
                 {
-                    .Name = Mnemonic::X86_MOV,
+                    .Name     = Mnemonic::X86_MOV,
                     .Operands = { REG_AL, SEL8 },
                 },
                 {
-                    .Name = Mnemonic::X86_MOV,
+                    .Name     = Mnemonic::X86_MOV,
                     .Operands = { REG_AX, SEL16 },
                 },
                 {
-                    .Name = Mnemonic::X86_MOV,
+                    .Name     = Mnemonic::X86_MOV,
                     .Operands = { SEL8, REG_AL },
                 },
                 {
-                    .Name = Mnemonic::X86_MOV,
+                    .Name     = Mnemonic::X86_MOV,
                     .Operands = { SEL16, REG_AX },
                 },
 
@@ -705,21 +705,21 @@ toolkit::result<scc::platform::InstructionSetArchitecture> scc::platform::x86::C
                 },
 
                 {
-                    .Name = Mnemonic::X86_MUL,
+                    .Name     = Mnemonic::X86_MUL,
                     .Operands = { REG },
                 },
                 {
-                    .Name = Mnemonic::X86_MUL,
+                    .Name     = Mnemonic::X86_MUL,
                     .Operands = { MEM },
                 },
 
                 // NEG
                 {
-                    .Name = Mnemonic::X86_NEG,
+                    .Name     = Mnemonic::X86_NEG,
                     .Operands = { REG },
                 },
                 {
-                    .Name = Mnemonic::X86_NEG,
+                    .Name     = Mnemonic::X86_NEG,
                     .Operands = { MEM },
                 },
 
@@ -730,65 +730,65 @@ toolkit::result<scc::platform::InstructionSetArchitecture> scc::platform::x86::C
 
                 // NOT
                 {
-                    .Name = Mnemonic::X86_NOT,
+                    .Name     = Mnemonic::X86_NOT,
                     .Operands = { REG },
                 },
                 {
-                    .Name = Mnemonic::X86_NOT,
+                    .Name     = Mnemonic::X86_NOT,
                     .Operands = { MEM },
                 },
 
                 // OR
                 {
-                    .Name = Mnemonic::X86_OR,
+                    .Name     = Mnemonic::X86_OR,
                     .Operands = { REG, REG },
                 },
                 {
-                    .Name = Mnemonic::X86_OR,
+                    .Name     = Mnemonic::X86_OR,
                     .Operands = { REG, MEM },
                 },
                 {
-                    .Name = Mnemonic::X86_OR,
+                    .Name     = Mnemonic::X86_OR,
                     .Operands = { REG, IMM },
                 },
                 {
-                    .Name = Mnemonic::X86_OR,
+                    .Name     = Mnemonic::X86_OR,
                     .Operands = { MEM, REG },
                 },
                 {
-                    .Name = Mnemonic::X86_OR,
+                    .Name     = Mnemonic::X86_OR,
                     .Operands = { MEM, IMM },
                 },
 
                 // OUT
                 {
-                    .Name = Mnemonic::X86_OUT,
+                    .Name     = Mnemonic::X86_OUT,
                     .Operands = { IMM8, REG_AL },
                 },
                 {
-                    .Name = Mnemonic::X86_OUT,
+                    .Name     = Mnemonic::X86_OUT,
                     .Operands = { IMM8, REG_AX },
                 },
                 {
-                    .Name = Mnemonic::X86_OUT,
+                    .Name     = Mnemonic::X86_OUT,
                     .Operands = { REG_DX, REG_AL },
                 },
 
                 {
-                    .Name = Mnemonic::X86_OUT,
+                    .Name     = Mnemonic::X86_OUT,
                     .Operands = { REG_DX, REG_AX },
                 },
 
                 {
-                    .Name = Mnemonic::X86_POP,
+                    .Name     = Mnemonic::X86_POP,
                     .Operands = { REG },
                 },
                 {
-                    .Name = Mnemonic::X86_POP,
+                    .Name     = Mnemonic::X86_POP,
                     .Operands = { MEM },
                 },
                 {
-                    .Name = Mnemonic::X86_POP,
+                    .Name     = Mnemonic::X86_POP,
                     .Operands = { SREG },
                 },
 
@@ -797,15 +797,15 @@ toolkit::result<scc::platform::InstructionSetArchitecture> scc::platform::x86::C
                 },
 
                 {
-                    .Name = Mnemonic::X86_PUSH,
+                    .Name     = Mnemonic::X86_PUSH,
                     .Operands = { REG },
                 },
                 {
-                    .Name = Mnemonic::X86_PUSH,
+                    .Name     = Mnemonic::X86_PUSH,
                     .Operands = { MEM },
                 },
                 {
-                    .Name = Mnemonic::X86_PUSH,
+                    .Name     = Mnemonic::X86_PUSH,
                     .Operands = { SREG },
                 },
 
@@ -814,11 +814,11 @@ toolkit::result<scc::platform::InstructionSetArchitecture> scc::platform::x86::C
                 },
 
                 {
-                    .Name = Mnemonic::X86_RCL,
+                    .Name     = Mnemonic::X86_RCL,
                     .Operands = { REG, IMM },
                 },
                 {
-                    .Name = Mnemonic::X86_RCR,
+                    .Name     = Mnemonic::X86_RCR,
                     .Operands = { REG, IMM },
                 },
 
@@ -837,11 +837,11 @@ toolkit::result<scc::platform::InstructionSetArchitecture> scc::platform::x86::C
                 },
 
                 {
-                    .Name = Mnemonic::X86_ROL,
+                    .Name     = Mnemonic::X86_ROL,
                     .Operands = { REG, IMM },
                 },
                 {
-                    .Name = Mnemonic::X86_ROR,
+                    .Name     = Mnemonic::X86_ROR,
                     .Operands = { REG, IMM },
                 },
 
@@ -850,36 +850,36 @@ toolkit::result<scc::platform::InstructionSetArchitecture> scc::platform::x86::C
                 },
 
                 {
-                    .Name = Mnemonic::X86_SAL,
+                    .Name     = Mnemonic::X86_SAL,
                     .Operands = { REG },
                 },
                 {
-                    .Name = Mnemonic::X86_SAL,
+                    .Name     = Mnemonic::X86_SAL,
                     .Operands = { MEM },
                 },
                 {
-                    .Name = Mnemonic::X86_SAL,
+                    .Name     = Mnemonic::X86_SAL,
                     .Operands = { REG, REG_CL },
                 },
                 {
-                    .Name = Mnemonic::X86_SAL,
+                    .Name     = Mnemonic::X86_SAL,
                     .Operands = { MEM, REG_CL },
                 },
 
                 {
-                    .Name = Mnemonic::X86_SAR,
+                    .Name     = Mnemonic::X86_SAR,
                     .Operands = { REG },
                 },
                 {
-                    .Name = Mnemonic::X86_SAR,
+                    .Name     = Mnemonic::X86_SAR,
                     .Operands = { MEM },
                 },
                 {
-                    .Name = Mnemonic::X86_SAR,
+                    .Name     = Mnemonic::X86_SAR,
                     .Operands = { REG, REG_CL },
                 },
                 {
-                    .Name = Mnemonic::X86_SAR,
+                    .Name     = Mnemonic::X86_SAR,
                     .Operands = { MEM, REG_CL },
                 },
             });
@@ -1242,12 +1242,12 @@ toolkit::result<scc::platform::InstructionSetArchitecture> scc::platform::x86::C
 
     return InstructionSetArchitecture
     {
-        .Architecture = TargetArchitecture::X86,
-        .Endianness = TargetEndianness::LittleEndian,
-        .BitWidth = options.BitWidth,
-        .Registers = std::move(registers),
+        .Architecture  = TargetArchitecture::X86,
+        .Endianness    = TargetEndianness::LittleEndian,
+        .BitWidth      = options.BitWidth,
+        .Registers     = std::move(registers),
         .RegisterViews = std::move(register_views),
-        .Forms = std::move(forms),
-        .Mnemonics = std::move(mnemonics),
+        .Forms         = std::move(forms),
+        .Mnemonics     = std::move(mnemonics),
     };
 }

@@ -5,12 +5,12 @@
 
 #include <ostream>
 
-scc::ir::Argument::Argument(Type *type)
+scc::ir::Argument::Argument(const Type *type)
     : Value(type)
 {
 }
 
-scc::ir::Argument::Argument(Type *type, std::string name)
+scc::ir::Argument::Argument(const Type *type, std::string name)
     : Value(type),
       m_Name(std::move(name))
 {

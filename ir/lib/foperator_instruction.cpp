@@ -23,7 +23,7 @@ const std::unordered_map<std::string_view, scc::ir::FOperator> scc::ir::StringTo
 };
 
 scc::ir::FOperatorInstruction::FOperatorInstruction(
-    Type *type,
+    const Type *type,
     Block *block,
     std::string name,
     const FOperator operator_,

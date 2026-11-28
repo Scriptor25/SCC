@@ -3,7 +3,7 @@
 
 #include <scc/assert.hpp>
 
-scc::ir::ConstantFloat::ConstantFloat(FloatType *type, const float64_t value)
+scc::ir::ConstantFloat::ConstantFloat(const FloatType *type, const float64_t value)
     : Constant(type),
       m_Value(value)
 {
@@ -14,7 +14,7 @@ std::ostream &scc::ir::ConstantFloat::PrintOperand(std::ostream &stream, const b
     if (print_type)
         m_Type->Print(stream) << ' ';
 
-    switch (dynamic_cast<FloatType *>(m_Type)->GetBitWidth())
+    switch (dynamic_cast<const FloatType *>(m_Type)->GetBitWidth())
     {
     case 32:
     {

@@ -2,7 +2,7 @@
 
 #include <scc/assert.hpp>
 
-scc::ir::ArrayType::ArrayType(Context &context, Type *element, const size_t element_count)
+scc::ir::ArrayType::ArrayType(Context &context, const Type *element, const size_t element_count)
     : Type(context, Kind::Array),
       m_Element(element),
       m_ElementCount(element_count)
@@ -42,7 +42,7 @@ std::ostream &scc::ir::ArrayType::Print(std::ostream &stream) const
     return m_Element->Print(stream << '[') << " x " << std::dec << m_ElementCount << ']';
 }
 
-scc::ir::Type *scc::ir::ArrayType::GetElement() const
+const scc::ir::Type *scc::ir::ArrayType::GetElement() const
 {
     return m_Element;
 }
@@ -52,7 +52,7 @@ size_t scc::ir::ArrayType::GetElementCount() const
     return m_ElementCount;
 }
 
-scc::ir::Type *scc::ir::ArrayType::GetElement(const size_t index) const
+const scc::ir::Type *scc::ir::ArrayType::GetElement(const size_t index) const
 {
     AssertInBounds(index, m_ElementCount);
 

@@ -27,19 +27,19 @@ uint64_t scc::as::Fill::GetValue() const
 std::ostream &scc::as::Fill::Print(std::ostream &stream) const
 {
     stream
-            << ".fill "
-            << std::dec
-            << m_Count;
+        << ".fill "
+        << std::dec
+        << m_Count;
 
     if (m_Size != 1)
         stream << ", "
-                << std::dec
-                << m_Size;
+            << std::dec
+            << m_Size;
 
     if (m_Value)
         stream << ", "
-                << std::dec
-                << m_Value;
+            << std::dec
+            << m_Value;
 
     return stream;
 }

@@ -12,7 +12,7 @@ namespace scc::ir
     class Value
     {
     public:
-        explicit Value(Type *type);
+        explicit Value(const Type *type);
         virtual ~Value();
 
         virtual bool CanPrint() const;
@@ -29,10 +29,10 @@ namespace scc::ir
         bool IsUsed() const;
         size_t GetUseCount() const;
 
-        [[nodiscard]] Type *GetType() const;
+        [[nodiscard]] const Type *GetType() const;
 
     protected:
-        Type *m_Type;
+        const Type *m_Type;
 
         std::unordered_set<User *> m_Uses;
     };

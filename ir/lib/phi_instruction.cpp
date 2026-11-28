@@ -5,7 +5,7 @@
 #include <scc/assert.hpp>
 
 scc::ir::PhiInstruction::PhiInstruction(
-    Type *type,
+    const Type *type,
     Block *block,
     std::string name,
     std::vector<std::pair<Block *, Value *>> nodes)

@@ -3,7 +3,7 @@
 
 #include <scc/assert.hpp>
 
-scc::ir::EmptyValue::EmptyValue(Type *type, std::string name)
+scc::ir::EmptyValue::EmptyValue(const Type *type, std::string name)
     : Value(type),
       m_Name(std::move(name))
 {

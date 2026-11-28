@@ -158,10 +158,10 @@ scc::as::Token scc::as::Parser::Get()
                                      ? static_cast<Immediate>(std::stoll(value, {}, base))
                                      : std::stoull(value, {}, base);
                 return {
-                    .Type = TokenType::Immediate,
-                    .Raw = std::move(raw),
+                    .Type  = TokenType::Immediate,
+                    .Raw   = std::move(raw),
                     .Value = std::move(value),
-                    .Imm = imm,
+                    .Imm   = imm,
                 };
             }
 
@@ -177,10 +177,10 @@ scc::as::Token scc::as::Parser::Get()
                 m_Buffer = m_Stream.get();
                 const auto immediate = static_cast<unsigned char>(value.front());
                 return {
-                    .Type = TokenType::Immediate,
-                    .Raw = std::move(raw),
+                    .Type  = TokenType::Immediate,
+                    .Raw   = std::move(raw),
                     .Value = std::move(value),
-                    .Imm = immediate,
+                    .Imm   = immediate,
                 };
             }
 
@@ -195,8 +195,8 @@ scc::as::Token scc::as::Parser::Get()
                 raw += static_cast<char>(m_Buffer);
                 m_Buffer = m_Stream.get();
                 return {
-                    .Type = TokenType::String,
-                    .Raw = std::move(raw),
+                    .Type  = TokenType::String,
+                    .Raw   = std::move(raw),
                     .Value = std::move(value),
                 };
             }

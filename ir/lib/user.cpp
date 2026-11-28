@@ -1,6 +1,6 @@
 #include <scc/ir/user.hpp>
 
-scc::ir::User::User(Type *type)
+scc::ir::User::User(const Type *type)
     : Value(type)
 {
 }

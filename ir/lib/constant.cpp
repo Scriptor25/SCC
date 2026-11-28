@@ -1,6 +1,6 @@
 #include <scc/ir/constant.hpp>
 
-scc::ir::Constant::Constant(Type *type)
+scc::ir::Constant::Constant(const Type *type)
     : User(type)
 {
 }

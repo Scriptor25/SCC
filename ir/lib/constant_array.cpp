@@ -5,7 +5,7 @@
 
 #include <iomanip>
 
-scc::ir::ConstantArray::ConstantArray(ArrayType *type, std::vector<Constant *> elements)
+scc::ir::ConstantArray::ConstantArray(const ArrayType *type, std::vector<Constant *> elements)
     : Constant(type),
       m_Elements(std::move(elements))
 {
@@ -48,7 +48,7 @@ std::ostream &scc::ir::ConstantArray::PrintOperand(std::ostream &stream, const b
     if (print_type)
         m_Type->Print(stream) << ' ';
 
-    if (const auto *array_type = dynamic_cast<ArrayType *>(m_Type);
+    if (const auto *array_type = dynamic_cast<const ArrayType *>(m_Type);
         array_type->GetElement() == array_type->GetContext().GetInt8Type())
     {
         stream << '"';

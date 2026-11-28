@@ -3,7 +3,7 @@
 
 #include <scc/platform.hpp>
 
-scc::ir::StructType::StructType(Context &context, std::vector<Type *> elements)
+scc::ir::StructType::StructType(Context &context, std::vector<const Type *> elements)
     : Type(context, Kind::Struct),
       m_Elements(std::move(elements))
 {
@@ -80,17 +80,17 @@ size_t scc::ir::StructType::GetElementCount() const
     return m_Elements.size();
 }
 
-scc::ir::Type *scc::ir::StructType::GetElement(const size_t index) const
+const scc::ir::Type *scc::ir::StructType::GetElement(const size_t index) const
 {
     return m_Elements[index];
 }
 
-std::vector<scc::ir::Type *>::const_iterator scc::ir::StructType::begin() const
+std::vector<const scc::ir::Type *>::const_iterator scc::ir::StructType::begin() const
 {
     return m_Elements.begin();
 }
 
-std::vector<scc::ir::Type *>::const_iterator scc::ir::StructType::end() const
+std::vector<const scc::ir::Type *>::const_iterator scc::ir::StructType::end() const
 {
     return m_Elements.end();
 }

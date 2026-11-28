@@ -3,7 +3,7 @@
 
 #include <scc/assert.hpp>
 
-scc::ir::ConstantStruct::ConstantStruct(StructType *type, std::vector<Constant *> elements)
+scc::ir::ConstantStruct::ConstantStruct(const StructType *type, std::vector<Constant *> elements)
     : Constant(type),
       m_Elements(std::move(elements))
 {

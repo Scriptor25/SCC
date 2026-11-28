@@ -144,14 +144,14 @@ toolkit::result<scc::platform::IntermediateRepresentation> scc::platform::Target
     case TargetArchitecture::PPC:
         return IntermediateRepresentation
         {
-            .LegalIntWidth = { 1, 8, 16, 32, 64 },
+            .LegalIntWidth   = { 1, 8, 16, 32, 64 },
             .LegalFloatWidth = { 32, 64 },
         };
 
     case TargetArchitecture::ARM:
         return IntermediateRepresentation
         {
-            .LegalIntWidth = { 1, 8, 16, 32, 64 },
+            .LegalIntWidth   = { 1, 8, 16, 32, 64 },
             .LegalFloatWidth = { 16, 32, 64 },
         };
 
@@ -176,23 +176,23 @@ toolkit::result<scc::platform::InstructionSetArchitecture> scc::platform::Target
 
     case TargetArchitecture::PPC:
         isa = {
-            .Architecture = TargetArchitecture::PPC,
-            .Endianness = TargetEndianness::BigEndian,
-            .BitWidth = BitWidth,
-            .Registers = {},
+            .Architecture  = TargetArchitecture::PPC,
+            .Endianness    = TargetEndianness::BigEndian,
+            .BitWidth      = BitWidth,
+            .Registers     = {},
             .RegisterViews = {},
-            .Mnemonics = {},
+            .Mnemonics     = {},
         };
         break;
 
     case TargetArchitecture::ARM:
         isa = {
-            .Architecture = TargetArchitecture::ARM,
-            .Endianness = TargetEndianness::LittleEndian,
-            .BitWidth = BitWidth,
-            .Registers = {},
+            .Architecture  = TargetArchitecture::ARM,
+            .Endianness    = TargetEndianness::LittleEndian,
+            .BitWidth      = BitWidth,
+            .Registers     = {},
             .RegisterViews = {},
-            .Mnemonics = {},
+            .Mnemonics     = {},
         };
         break;
 
@@ -224,16 +224,16 @@ toolkit::result<scc::platform::ApplicationBinaryInterface> scc::platform::Target
         return ApplicationBinaryInterface
         {
             .DataLayout = {
-                .PointerSize = BitWidth == 32 ? 4u : 8u,
-                .PointerAlign = BitWidth == 32 ? 4u : 8u,
-                .MaxIntAlign = 8,
-                .MaxFloatAlign = 8,
-                .MaxVectorAlign = 16,
+                .PointerSize       = BitWidth == 32 ? 4u : 8u,
+                .PointerAlign      = BitWidth == 32 ? 4u : 8u,
+                .MaxIntAlign       = 8,
+                .MaxFloatAlign     = 8,
+                .MaxVectorAlign    = 16,
                 .MaxAggregateAlign = 16,
             },
             .CallLayout = {
-                .StackAlign = 16,
-                .HasRedZone = false,
+                .StackAlign        = 16,
+                .HasRedZone        = false,
                 .CallingConvention = Architecture == TargetArchitecture::ARM
                                          ? TargetCallingConvention::AAPCS
                                          : Architecture == TargetArchitecture::RiscV
@@ -247,16 +247,16 @@ toolkit::result<scc::platform::ApplicationBinaryInterface> scc::platform::Target
         return ApplicationBinaryInterface
         {
             .DataLayout = {
-                .PointerSize = BitWidth == 32 ? 4u : 8u,
-                .PointerAlign = BitWidth == 32 ? 4u : 8u,
-                .MaxIntAlign = 8,
-                .MaxFloatAlign = 8,
-                .MaxVectorAlign = 16,
+                .PointerSize       = BitWidth == 32 ? 4u : 8u,
+                .PointerAlign      = BitWidth == 32 ? 4u : 8u,
+                .MaxIntAlign       = 8,
+                .MaxFloatAlign     = 8,
+                .MaxVectorAlign    = 16,
                 .MaxAggregateAlign = 16,
             },
             .CallLayout = {
-                .StackAlign = 16,
-                .HasRedZone = Architecture == TargetArchitecture::X86,
+                .StackAlign        = 16,
+                .HasRedZone        = Architecture == TargetArchitecture::X86,
                 .CallingConvention = Architecture == TargetArchitecture::ARM
                                          ? TargetCallingConvention::AAPCS
                                          : Architecture == TargetArchitecture::RiscV
@@ -270,16 +270,16 @@ toolkit::result<scc::platform::ApplicationBinaryInterface> scc::platform::Target
         return ApplicationBinaryInterface
         {
             .DataLayout = {
-                .PointerSize = 8,
-                .PointerAlign = 8,
-                .MaxIntAlign = 8,
-                .MaxFloatAlign = 8,
-                .MaxVectorAlign = 16,
+                .PointerSize       = 8,
+                .PointerAlign      = 8,
+                .MaxIntAlign       = 8,
+                .MaxFloatAlign     = 8,
+                .MaxVectorAlign    = 16,
                 .MaxAggregateAlign = 16,
             },
             .CallLayout = {
-                .StackAlign = 16,
-                .HasRedZone = false,
+                .StackAlign        = 16,
+                .HasRedZone        = false,
                 .CallingConvention = TargetCallingConvention::MSX64,
             },
             .ObjectFormat = TargetObjectFormat::PE,
@@ -289,16 +289,16 @@ toolkit::result<scc::platform::ApplicationBinaryInterface> scc::platform::Target
         return ApplicationBinaryInterface
         {
             .DataLayout = {
-                .PointerSize = 8,
-                .PointerAlign = 8,
-                .MaxIntAlign = 8,
-                .MaxFloatAlign = 8,
-                .MaxVectorAlign = 16,
+                .PointerSize       = 8,
+                .PointerAlign      = 8,
+                .MaxIntAlign       = 8,
+                .MaxFloatAlign     = 8,
+                .MaxVectorAlign    = 16,
                 .MaxAggregateAlign = 16,
             },
             .CallLayout = {
-                .StackAlign = 16,
-                .HasRedZone = true,
+                .StackAlign        = 16,
+                .HasRedZone        = true,
                 .CallingConvention = TargetCallingConvention::SystemV,
             },
             .ObjectFormat = TargetObjectFormat::MachO,

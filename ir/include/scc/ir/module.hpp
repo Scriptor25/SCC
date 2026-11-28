@@ -25,10 +25,10 @@ namespace scc::ir
         std::string GetName();
 
         [[nodiscard]] Global *GetSymbol(const std::string &name) const;
-        Global *GetOrCreateSymbol(Type *type, std::string name);
+        Global *GetOrCreateSymbol(const Type *type, std::string name);
 
-        Variable *CreateVariable(Type *type, std::string name, Constant *initializer);
-        Function *CreateFunction(FunctionType *type, std::string name);
+        Variable *CreateVariable(const Type *type, std::string name, Constant *initializer);
+        Function *CreateFunction(const FunctionType *type, std::string name);
 
         std::ostream &Print(std::ostream &stream) const;
         std::ostream &PrintAssembly(std::ostream &stream, const Platform &platform) const;

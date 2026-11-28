@@ -12,7 +12,7 @@ namespace scc::ir
     class Constant : public User
     {
     public:
-        explicit Constant(Type *type);
+        explicit Constant(const Type *type);
 
         std::ostream &Print(std::ostream &stream) const override;
 
@@ -22,7 +22,7 @@ namespace scc::ir
     class ConstantInt : public Constant
     {
     public:
-        explicit ConstantInt(IntType *type, uint64_t value);
+        explicit ConstantInt(const IntType *type, uint64_t value);
 
         std::ostream &PrintOperand(std::ostream &stream, bool print_type) const override;
 
@@ -40,7 +40,7 @@ namespace scc::ir
     class ConstantFloat : public Constant
     {
     public:
-        explicit ConstantFloat(FloatType *type, float64_t value);
+        explicit ConstantFloat(const FloatType *type, float64_t value);
 
         std::ostream &PrintOperand(std::ostream &stream, bool print_type) const override;
 
@@ -58,7 +58,7 @@ namespace scc::ir
     class ConstantArray : public Constant
     {
     public:
-        explicit ConstantArray(ArrayType *type, std::vector<Constant *> elements);
+        explicit ConstantArray(const ArrayType *type, std::vector<Constant *> elements);
         ~ConstantArray() override;
 
         void DropAll() override;
@@ -81,7 +81,7 @@ namespace scc::ir
     class ConstantVector : public Constant
     {
     public:
-        explicit ConstantVector(VectorType *type, std::vector<Constant *> elements);
+        explicit ConstantVector(const VectorType *type, std::vector<Constant *> elements);
         ~ConstantVector() override;
 
         void DropAll() override;
@@ -104,7 +104,7 @@ namespace scc::ir
     class ConstantStruct : public Constant
     {
     public:
-        explicit ConstantStruct(StructType *type, std::vector<Constant *> elements);
+        explicit ConstantStruct(const StructType *type, std::vector<Constant *> elements);
         ~ConstantStruct() override;
 
         void DropAll() override;

@@ -3,13 +3,13 @@
 
 #include <scc/assert.hpp>
 
-scc::ir::Instruction::Instruction(Type *type, Block *block)
+scc::ir::Instruction::Instruction(const Type *type, Block *block)
     : User(type),
       m_Block(block)
 {
 }
 
-scc::ir::Instruction::Instruction(Type *type, Block *block, std::string name)
+scc::ir::Instruction::Instruction(const Type *type, Block *block, std::string name)
     : User(type),
       m_Block(block),
       m_Name(std::move(name))

@@ -36,10 +36,10 @@ namespace scc::ir
         [[nodiscard]] Context &GetContext() const;
         [[nodiscard]] Kind GetKind() const;
 
-        [[nodiscard]] virtual Type *GetElement() const;
+        [[nodiscard]] virtual const Type *GetElement() const;
 
         [[nodiscard]] virtual size_t GetElementCount() const;
-        [[nodiscard]] virtual Type *GetElement(size_t index) const;
+        [[nodiscard]] virtual const Type *GetElement(size_t index) const;
 
     protected:
         Context &m_Context;
@@ -111,7 +111,7 @@ namespace scc::ir
     class ArrayType : public Type
     {
     public:
-        explicit ArrayType(Context &context, Type *element, size_t element_count);
+        explicit ArrayType(Context &context, const Type *element, size_t element_count);
 
         [[nodiscard]] bool Compare(Type *type) const override;
         [[nodiscard]] size_t GetSize() const override;
@@ -120,20 +120,20 @@ namespace scc::ir
 
         std::ostream &Print(std::ostream &stream) const override;
 
-        [[nodiscard]] Type *GetElement() const override;
+        [[nodiscard]] const Type *GetElement() const override;
 
         [[nodiscard]] size_t GetElementCount() const override;
-        [[nodiscard]] Type *GetElement(size_t index) const override;
+        [[nodiscard]] const Type *GetElement(size_t index) const override;
 
     private:
-        Type *m_Element;
+        const Type *m_Element;
         size_t m_ElementCount;
     };
 
     class VectorType : public Type
     {
     public:
-        explicit VectorType(Context &context, Type *element, size_t element_count);
+        explicit VectorType(Context &context, const Type *element, size_t element_count);
 
         [[nodiscard]] bool Compare(Type *type) const override;
         [[nodiscard]] size_t GetSize() const override;
@@ -142,20 +142,20 @@ namespace scc::ir
 
         std::ostream &Print(std::ostream &stream) const override;
 
-        [[nodiscard]] Type *GetElement() const override;
+        [[nodiscard]] const Type *GetElement() const override;
 
         [[nodiscard]] size_t GetElementCount() const override;
-        [[nodiscard]] Type *GetElement(size_t index) const override;
+        [[nodiscard]] const Type *GetElement(size_t index) const override;
 
     private:
-        Type *m_Element;
+        const Type *m_Element;
         size_t m_ElementCount;
     };
 
     class StructType : public Type
     {
     public:
-        explicit StructType(Context &context, std::vector<Type *> elements);
+        explicit StructType(Context &context, std::vector<const Type *> elements);
 
         [[nodiscard]] bool Compare(Type *type) const override;
         [[nodiscard]] size_t GetSize() const override;
@@ -165,13 +165,13 @@ namespace scc::ir
         std::ostream &Print(std::ostream &stream) const override;
 
         [[nodiscard]] size_t GetElementCount() const override;
-        [[nodiscard]] Type *GetElement(size_t index) const override;
+        [[nodiscard]] const Type *GetElement(size_t index) const override;
 
-        [[nodiscard]] std::vector<Type *>::const_iterator begin() const;
-        [[nodiscard]] std::vector<Type *>::const_iterator end() const;
+        [[nodiscard]] std::vector<const Type *>::const_iterator begin() const;
+        [[nodiscard]] std::vector<const Type *>::const_iterator end() const;
 
     private:
-        std::vector<Type *> m_Elements;
+        std::vector<const Type *> m_Elements;
     };
 
     class FunctionType : public Type
@@ -179,8 +179,8 @@ namespace scc::ir
     public:
         explicit FunctionType(
             Context &context,
-            Type *result,
-            std::vector<Type *> arguments,
+            const Type *result,
+            std::vector<const Type *> arguments,
             bool variadic);
 
         [[nodiscard]] bool Compare(Type *type) const override;
@@ -190,19 +190,19 @@ namespace scc::ir
 
         std::ostream &Print(std::ostream &stream) const override;
 
-        [[nodiscard]] Type *GetResult() const;
+        [[nodiscard]] const Type *GetResult() const;
 
         [[nodiscard]] size_t GetArgumentCount() const;
-        [[nodiscard]] Type *GetArgument(size_t index) const;
+        [[nodiscard]] const Type *GetArgument(size_t index) const;
 
-        [[nodiscard]] std::vector<Type *>::const_iterator begin() const;
-        [[nodiscard]] std::vector<Type *>::const_iterator end() const;
+        [[nodiscard]] std::vector<const Type *>::const_iterator begin() const;
+        [[nodiscard]] std::vector<const Type *>::const_iterator end() const;
 
         [[nodiscard]] bool IsVariadic() const;
 
     private:
-        Type *m_Result;
-        std::vector<Type *> m_Arguments;
+        const Type *m_Result;
+        std::vector<const Type *> m_Arguments;
         bool m_Variadic;
     };
 }

@@ -6,7 +6,7 @@
 #include <ostream>
 
 scc::ir::CastInstruction::CastInstruction(
-    Type *type,
+    const Type *type,
     Block *block,
     std::string name,
     Value *value)

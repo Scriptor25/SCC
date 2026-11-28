@@ -10,7 +10,7 @@ namespace scc::ir
     class Global : public Constant
     {
     public:
-        explicit Global(Type *type, std::string name);
+        explicit Global(const Type *type, std::string name);
 
         std::ostream &PrintOperand(std::ostream &stream, bool print_type) const override;
 

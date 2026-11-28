@@ -12,8 +12,8 @@ scc::cc::Builder::Builder(
 {
     m_Stack.push_back(
         {
-            .Head = nullptr,
-            .Tail = nullptr,
+            .Head  = nullptr,
+            .Tail  = nullptr,
             .Named = {},
         });
 }
@@ -38,7 +38,7 @@ scc::ir::Builder &scc::cc::Builder::GetIRBuilder() const
     return m_IRBuilder;
 }
 
-scc::ir::Value *scc::cc::Builder::Allocate(ir::Type *type, const uint64_t count, std::string name) const
+scc::ir::Value *scc::cc::Builder::Allocate(const ir::Type *type, const uint64_t count, std::string name) const
 {
     auto *function = m_IRBuilder.GetInsertFunction();
     auto *block = m_IRBuilder.GetInsertBlock();
@@ -60,7 +60,7 @@ scc::ir::Value *scc::cc::Builder::Negative(ir::Value *value) const
 {
     Assert(value, "value must not be null");
 
-    auto *type = dynamic_cast<ir::IntType *>(value->GetType());
+    auto *type = dynamic_cast<const ir::IntType *>(value->GetType());
     Assert(type, "value type must not be null");
 
     auto *zero = m_IRContext.GetInt(type, 0);
@@ -80,8 +80,8 @@ void scc::cc::Builder::PushFrame(ir::Block *head, ir::Block *tail)
     m_Stack.push_back(
         {
             .Depth = m_Stack.size(),
-            .Head = head,
-            .Tail = tail,
+            .Head  = head,
+            .Tail  = tail,
             .Named = {},
         });
 }

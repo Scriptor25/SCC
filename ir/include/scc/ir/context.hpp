@@ -26,28 +26,28 @@ namespace scc::ir
 
         [[nodiscard]] const Platform &GetPlatform() const;
 
-        VoidType *GetVoidType();
+        const VoidType *GetVoidType();
 
-        IntType *GetInt1Type();
-        IntType *GetInt8Type();
-        IntType *GetInt16Type();
-        IntType *GetInt32Type();
-        IntType *GetInt64Type();
-        IntType *GetIntNType(uint64_t bit_width);
-        IntType *GetPtrSizeType();
+        const IntType *GetInt1Type();
+        const IntType *GetInt8Type();
+        const IntType *GetInt16Type();
+        const IntType *GetInt32Type();
+        const IntType *GetInt64Type();
+        const IntType *GetIntNType(uint64_t bit_width);
+        const IntType *GetPtrSizeType();
 
-        FloatType *GetFloat32Type();
-        FloatType *GetFloat64Type();
-        FloatType *GetFloatNType(uint64_t bit_width);
+        const FloatType *GetFloat32Type();
+        const FloatType *GetFloat64Type();
+        const FloatType *GetFloatNType(uint64_t bit_width);
 
-        PointerType *GetPointerType();
+        const PointerType *GetPointerType();
 
-        ArrayType *GetArrayType(Type *element, uint64_t length);
-        VectorType *GetVectorType(Type *element, uint64_t length);
+        const ArrayType *GetArrayType(const Type *element, uint64_t length);
+        const VectorType *GetVectorType(const Type *element, uint64_t length);
 
-        StructType *GetStructType(std::vector<Type *> elements);
+        const StructType *GetStructType(std::vector<const Type *> elements);
 
-        FunctionType *GetFunctionType(Type *result, std::vector<Type *> arguments, bool variadic);
+        const FunctionType *GetFunctionType(const Type *result, std::vector<const Type *> arguments, bool variadic);
 
         ConstantInt *GetInt1(bool value);
         ConstantInt *GetInt8(uint8_t value);
@@ -55,27 +55,27 @@ namespace scc::ir
         ConstantInt *GetInt32(uint32_t value);
         ConstantInt *GetInt64(uint64_t value);
         ConstantInt *GetIntN(uint64_t bit_width, uint64_t value);
-        ConstantInt *GetInt(IntType *type, uint64_t value);
+        ConstantInt *GetInt(const IntType *type, uint64_t value);
         ConstantInt *GetPtrSize(uint64_t value);
 
         ConstantFloat *GetFloat32(float32_t value);
         ConstantFloat *GetFloat64(float64_t value);
         ConstantFloat *GetFloatN(uint64_t bit_width, float64_t value);
-        ConstantFloat *GetFloat(FloatType *type, float64_t value);
+        ConstantFloat *GetFloat(const FloatType *type, float64_t value);
 
         ConstantArray *GetArray(std::vector<Constant *> elements);
-        ConstantArray *GetArray(ArrayType *type, std::vector<Constant *> elements);
+        ConstantArray *GetArray(const ArrayType *type, std::vector<Constant *> elements);
         ConstantArray *GetArray(std::string_view value);
 
         ConstantVector *GetVector(std::vector<Constant *> elements);
-        ConstantVector *GetVector(VectorType *type, std::vector<Constant *> elements);
+        ConstantVector *GetVector(const VectorType *type, std::vector<Constant *> elements);
 
         ConstantStruct *GetStruct(std::vector<Constant *> elements);
-        ConstantStruct *GetStruct(StructType *type, std::vector<Constant *> elements);
+        ConstantStruct *GetStruct(const StructType *type, std::vector<Constant *> elements);
 
     private:
         template<std::derived_from<Type> T, typename... Args>
-        T *Get(Args &&... args)
+        const T *Get(Args &&... args)
         {
             auto type = std::make_unique<T>(*this, std::forward<Args>(args)...);
             auto *ptr = type.get();

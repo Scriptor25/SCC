@@ -226,7 +226,7 @@ const scc::cc::PointerType *scc::cc::Context::GetVoidPointerType(const bool is_c
 {
     return GetPointerType(
         {
-            .Base = GetVoidType(),
+            .Base  = GetVoidType(),
             .Const = is_const,
         });
 }

@@ -209,7 +209,7 @@ size_t scc::cc::VoidType::GetBitWidth(Context &) const
     return 0;
 }
 
-scc::ir::VoidType *scc::cc::VoidType::Generate(Builder &builder) const
+const scc::ir::VoidType *scc::cc::VoidType::Generate(Builder &builder) const
 {
     return builder.GetIRContext().GetVoidType();
 }
@@ -233,7 +233,7 @@ size_t scc::cc::IntegerType::GetBitWidth(Context &) const
     return integer_info.at(IKind).BitWidth;
 }
 
-scc::ir::IntType *scc::cc::IntegerType::Generate(Builder &builder) const
+const scc::ir::IntType *scc::cc::IntegerType::Generate(Builder &builder) const
 {
     const auto bit_width = GetBitWidth(builder.GetContext());
 
@@ -277,7 +277,7 @@ size_t scc::cc::FloatingPointType::GetBitWidth(Context &) const
     return floating_point_info.at(FKind).BitWidth;
 }
 
-scc::ir::FloatType *scc::cc::FloatingPointType::Generate(Builder &builder) const
+const scc::ir::FloatType *scc::cc::FloatingPointType::Generate(Builder &builder) const
 {
     const auto bit_width = GetBitWidth(builder.GetContext());
 
@@ -337,9 +337,9 @@ size_t scc::cc::StructType::GetBitWidth(Context &context) const
     return bit_width;
 }
 
-scc::ir::StructType *scc::cc::StructType::Generate(Builder &builder) const
+const scc::ir::StructType *scc::cc::StructType::Generate(Builder &builder) const
 {
-    std::vector<ir::Type *> elements(Elements.size());
+    std::vector<const ir::Type *> elements(Elements.size());
     for (size_t i = 0; i < elements.size(); ++i)
         elements[i] = Elements[i].Ty->Generate(builder);
 
@@ -390,7 +390,7 @@ size_t scc::cc::UnionType::GetBitWidth(Context &context) const
     return bit_width;
 }
 
-scc::ir::ArrayType *scc::cc::UnionType::Generate(Builder &builder) const
+const scc::ir::ArrayType *scc::cc::UnionType::Generate(Builder &builder) const
 {
     const auto bit_width = GetBitWidth(builder.GetContext());
     const auto byte_count = (bit_width + 0b111) & ~0b111;
@@ -435,7 +435,7 @@ size_t scc::cc::EnumType::GetBitWidth(Context &context) const
     return DetermineType(context)->GetBitWidth(context);
 }
 
-scc::ir::IntType *scc::cc::EnumType::Generate(Builder &builder) const
+const scc::ir::IntType *scc::cc::EnumType::Generate(Builder &builder) const
 {
     return DetermineType(builder.GetContext())->Generate(builder);
 }
@@ -526,10 +526,8 @@ size_t scc::cc::PointerType::GetBitWidth(Context &context) const
     return context.GetPlatform().ABI.DataLayout.PointerSize * 8;
 }
 
-scc::ir::PointerType *scc::cc::PointerType::Generate(Builder &builder) const
+const scc::ir::PointerType *scc::cc::PointerType::Generate(Builder &builder) const
 {
-    auto *element = Element->Generate(builder);
-
     return builder.GetIRContext().GetPointerType();
 }
 
@@ -554,7 +552,7 @@ size_t scc::cc::ArrayType::GetBitWidth(Context &context) const
     return Element->GetBitWidth(context) * Count;
 }
 
-scc::ir::ArrayType *scc::cc::ArrayType::Generate(Builder &builder) const
+const scc::ir::ArrayType *scc::cc::ArrayType::Generate(Builder &builder) const
 {
     auto *element = Element->Generate(builder);
     return builder.GetIRContext().GetArrayType(element, Count);
@@ -582,11 +580,11 @@ size_t scc::cc::FunctionType::GetBitWidth(Context &context) const
     return context.GetPlatform().ABI.DataLayout.PointerSize * 8;
 }
 
-scc::ir::FunctionType *scc::cc::FunctionType::Generate(Builder &builder) const
+const scc::ir::FunctionType *scc::cc::FunctionType::Generate(Builder &builder) const
 {
     auto *result = Result->Generate(builder);
 
-    std::vector<ir::Type *> arguments(Arguments.size());
+    std::vector<const ir::Type *> arguments(Arguments.size());
     for (size_t i = 0; i < Arguments.size(); ++i)
         arguments[i] = Arguments[i]->Generate(builder);
 
