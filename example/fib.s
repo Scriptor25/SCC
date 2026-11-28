@@ -96,7 +96,7 @@ fib:
     pop %rbp
 
     # return
-    ret
+    retn
 
 # int itoa(int value, char *buffer, int count)
 itoa:
@@ -167,13 +167,13 @@ itoa:
     pop %rbp
 
     # return
-    ret
+    retn
 
 # void write(int fd, const void *buffer, int count)
 write:
     mov %rax, $0x01 # a = 1
     syscall         # write
-    ret
+    retn
 
 # void exit(int value)
 exit:
