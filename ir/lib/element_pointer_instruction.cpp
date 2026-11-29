@@ -1,3 +1,4 @@
+#include <scc/ir/constant.hpp>
 #include <scc/ir/instruction.hpp>
 #include <scc/ir/type.hpp>
 
@@ -86,7 +87,12 @@ std::ostream &scc::ir::ElementPointerInstruction::PrintAssembly(std::ostream &st
     Error("TODO");
 }
 
-scc::ir::Value *scc::ir::ElementPointerInstruction::GetBase() const
+const scc::ir::Type *scc::ir::ElementPointerInstruction::GetElementType() const
+{
+    return m_ElementType;
+}
+
+scc::ir::Value *scc::ir::ElementPointerInstruction::GetPointer() const
 {
     return m_Pointer;
 }
@@ -99,4 +105,17 @@ size_t scc::ir::ElementPointerInstruction::GetIndexCount() const
 scc::ir::Value *scc::ir::ElementPointerInstruction::GetIndex(const size_t index) const
 {
     return m_Indices[index];
+}
+
+bool scc::ir::ElementPointerInstruction::IsZeroOffset() const
+{
+    for (const auto *index : m_Indices)
+    {
+        const auto *constant_index = dynamic_cast<const ConstantInt *>(index);
+        if (!constant_index)
+            return false;
+        if (constant_index->GetValue())
+            return false;
+    }
+    return true;
 }

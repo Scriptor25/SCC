@@ -6,6 +6,38 @@
 #include <scc/assert.hpp>
 
 #include <ostream>
+#include <ranges>
+
+scc::ir::Block::const_iterator::const_iterator(const std::vector<std::unique_ptr<Instruction>>::const_iterator base)
+    : base(base)
+{
+}
+
+bool scc::ir::Block::const_iterator::operator==(const const_iterator &other) const
+{
+    return base == other.base;
+}
+
+bool scc::ir::Block::const_iterator::operator!=(const const_iterator &other) const
+{
+    return base != other.base;
+}
+
+scc::ir::Instruction *scc::ir::Block::const_iterator::operator*() const
+{
+    return base->get();
+}
+
+scc::ir::Instruction *scc::ir::Block::const_iterator::operator->() const
+{
+    return base->get();
+}
+
+scc::ir::Block::const_iterator &scc::ir::Block::const_iterator::operator++()
+{
+    ++base;
+    return *this;
+}
 
 scc::ir::Block::Block(std::string name, Function *function)
     : Value({}),
@@ -52,8 +84,7 @@ std::ostream &scc::ir::Block::Print(std::ostream &stream) const
     }
 
     for (auto &instruction : m_Instructions)
-        if (instruction->CanPrint())
-            instruction->Print(stream << std::endl << "    ");
+        instruction->Print(stream << std::endl << "    ");
 
     return stream;
 }
@@ -125,6 +156,19 @@ scc::ir::Instruction *scc::ir::Block::InsertBefore(std::unique_ptr<Instruction> 
         }
 
     Assert(inserted, "before is not in instruction list");
+
+    return ptr;
+}
+
+scc::ir::Instruction *scc::ir::Block::InsertBegin(std::unique_ptr<Instruction> instruction)
+{
+    Assert(!!instruction, "instruction must not be null");
+
+    auto *ptr = instruction.get();
+
+    SubstituteNamed(ptr);
+
+    m_Instructions.insert(m_Instructions.begin(), std::move(instruction));
 
     return ptr;
 }
@@ -217,4 +261,38 @@ scc::ir::Instruction *scc::ir::Block::GetAfterAllocations() const
             break;
         }
     return nullptr;
+}
+
+void scc::ir::Block::FindPromotableAllocInstructions(std::unordered_set<AllocInstruction *> &promotable) const
+{
+    for (const auto &instruction : m_Instructions)
+        if (auto *alloc = dynamic_cast<AllocInstruction *>(instruction.get()))
+            if (alloc->IsPromotable())
+                promotable.insert(alloc);
+}
+
+void scc::ir::Block::NormalizeElementPointers()
+{
+    std::vector<Instruction *> erase;
+
+    for (const auto &instruction : m_Instructions)
+        if (auto *element = dynamic_cast<ElementPointerInstruction *>(instruction.get()))
+            if (element->IsZeroOffset())
+            {
+                element->ReplaceWith(element->GetPointer());
+                erase.push_back(element);
+            }
+
+    for (const auto *instruction : erase)
+        Erase(instruction);
+}
+
+scc::ir::Block::const_iterator scc::ir::Block::begin() const
+{
+    return { m_Instructions.begin() };
+}
+
+scc::ir::Block::const_iterator scc::ir::Block::end() const
+{
+    return { m_Instructions.end() };
 }

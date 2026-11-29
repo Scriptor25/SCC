@@ -35,6 +35,8 @@ namespace scc::ir
 
         [[nodiscard]] std::string GenerateSymbolName() const;
 
+        void Optimize();
+
     private:
         std::string m_Name;
         std::vector<std::unique_ptr<Global>> m_Symbols;

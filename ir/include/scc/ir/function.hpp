@@ -42,6 +42,8 @@ namespace scc::ir
 
         [[nodiscard]] std::string GenerateName() const;
 
+        void Optimize();
+
     private:
         const Type *m_Result;
         bool m_Variadic;

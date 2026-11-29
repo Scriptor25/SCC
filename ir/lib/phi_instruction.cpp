@@ -1,3 +1,4 @@
+#include <ranges>
 #include <scc/ir/block.hpp>
 #include <scc/ir/instruction.hpp>
 #include <scc/ir/type.hpp>
@@ -12,10 +13,12 @@ scc::ir::PhiInstruction::PhiInstruction(
     : Instruction(type, block, std::move(name)),
       m_Nodes(std::move(nodes))
 {
-    for (auto &[key, value] : m_Nodes)
+    for (const auto [key, value] : m_Nodes)
     {
-        key->Use(this);
-        value->Use(this);
+        if (key)
+            key->Use(this);
+        if (value)
+            value->Use(this);
     }
 }
 
@@ -73,14 +76,24 @@ std::ostream &scc::ir::PhiInstruction::Print(std::ostream &stream) const
     if (IsUsed())
         stream << '%' << m_Name << " = ";
 
-    m_Type->Print(stream << "phi ") << ' ';
+    m_Type->Print(stream) << " phi ";
 
-    for (auto i = m_Nodes.begin(); i != m_Nodes.end(); ++i)
+    for (auto it = m_Nodes.begin(); it != m_Nodes.end(); ++it)
     {
-        if (i != m_Nodes.begin())
+        if (it != m_Nodes.begin())
             stream << ", ";
 
-        i->second->PrintOperand(i->first->PrintOperand(stream << "[ ", false) << ", ", false) << " ]";
+        stream << "[ ";
+        if (it->first)
+            it->first->PrintOperand(stream, false);
+        else
+            stream << "null";
+        stream << ", ";
+        if (it->second)
+            it->second->PrintOperand(stream, false);
+        else
+            stream << "null";
+        stream << " ]";
     }
 
     return stream;
@@ -104,4 +117,43 @@ std::pair<scc::ir::Block *, scc::ir::Value *> &scc::ir::PhiInstruction::GetNode(
 const std::pair<scc::ir::Block *, scc::ir::Value *> &scc::ir::PhiInstruction::GetNode(const size_t index) const
 {
     return m_Nodes[index];
+}
+
+void scc::ir::PhiInstruction::SetNodes(std::vector<std::pair<Block *, Value *>> nodes)
+{
+    for (const auto [key, value] : m_Nodes)
+    {
+        if (key)
+            key->Drop(this);
+        if (value)
+            value->Drop(this);
+    }
+
+    m_Nodes = std::move(nodes);
+
+    for (const auto [key, value] : m_Nodes)
+    {
+        if (key)
+            key->Use(this);
+        if (value)
+            value->Use(this);
+    }
+}
+
+scc::ir::Value *scc::ir::PhiInstruction::GetTrivialValue() const
+{
+    Value *candidate{};
+
+    for (auto *value : m_Nodes | std::views::values)
+    {
+        if (value == this)
+            continue;
+
+        if (!candidate)
+            candidate = value;
+        else if (candidate != value)
+            return nullptr;
+    }
+
+    return candidate;
 }

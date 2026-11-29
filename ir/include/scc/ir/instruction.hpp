@@ -313,6 +313,10 @@ namespace scc::ir
         std::pair<Block *, Value *> &GetNode(size_t index);
         [[nodiscard]] const std::pair<Block *, Value *> &GetNode(size_t index) const;
 
+        void SetNodes(std::vector<std::pair<Block *, Value *>> nodes);
+
+        [[nodiscard]] Value *GetTrivialValue() const;
+
     private:
         std::vector<std::pair<Block *, Value *>> m_Nodes;
     };
@@ -352,12 +356,12 @@ namespace scc::ir
         void DropAll() override;
         void Replace(Value *value, Value *with) override;
 
-        bool CanPrint() const override;
         std::ostream &Print(std::ostream &stream) const override;
 
         std::ostream &PrintAssembly(std::ostream &stream, LoweringContext &context) const override;
 
         [[nodiscard]] Value *GetPointer() const;
+        [[nodiscard]] bool IsVolatile() const;
 
     private:
         Value *m_Pointer;
@@ -384,6 +388,7 @@ namespace scc::ir
 
         [[nodiscard]] Value *GetPointer() const;
         [[nodiscard]] Value *GetValue() const;
+        [[nodiscard]] bool IsVolatile() const;
 
     private:
         Value *m_Pointer;
@@ -410,9 +415,12 @@ namespace scc::ir
 
         std::ostream &PrintAssembly(std::ostream &stream, LoweringContext &context) const override;
 
-        [[nodiscard]] Value *GetBase() const;
+        [[nodiscard]] const Type *GetElementType() const;
+        [[nodiscard]] Value *GetPointer() const;
         [[nodiscard]] size_t GetIndexCount() const;
         [[nodiscard]] Value *GetIndex(size_t index) const;
+
+        [[nodiscard]] bool IsZeroOffset() const;
 
     private:
         const Type *m_ElementType;

@@ -15,7 +15,6 @@ namespace scc::ir
         explicit Value(const Type *type);
         virtual ~Value();
 
-        virtual bool CanPrint() const;
         virtual std::ostream &Print(std::ostream &stream) const = 0;
         virtual std::ostream &PrintOperand(std::ostream &stream, bool print_type) const = 0;
 
@@ -28,6 +27,8 @@ namespace scc::ir
 
         bool IsUsed() const;
         size_t GetUseCount() const;
+
+        bool IsPromotable() const;
 
         [[nodiscard]] const Type *GetType() const;
 

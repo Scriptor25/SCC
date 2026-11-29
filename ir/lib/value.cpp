@@ -1,9 +1,11 @@
+#include <scc/ir/instruction.hpp>
 #include <scc/ir/lowering.hpp>
 #include <scc/ir/user.hpp>
 #include <scc/ir/value.hpp>
 
 #include <scc/assert.hpp>
 #include <scc/platform.hpp>
+#include <scc/ir/constant.hpp>
 
 scc::ir::Value::Value(const Type *type)
     : m_Type(type)
@@ -13,11 +15,6 @@ scc::ir::Value::Value(const Type *type)
 scc::ir::Value::~Value()
 {
     ReplaceWith({});
-}
-
-bool scc::ir::Value::CanPrint() const
-{
-    return true;
 }
 
 std::ostream &scc::ir::Value::PrintOperandAssembly(
@@ -71,6 +68,28 @@ bool scc::ir::Value::IsUsed() const
 size_t scc::ir::Value::GetUseCount() const
 {
     return m_Uses.size();
+}
+
+bool scc::ir::Value::IsPromotable() const
+{
+    for (const auto *user : m_Uses)
+    {
+        if (const auto *store = dynamic_cast<const StoreInstruction *>(user))
+            if (store->GetPointer() == this && !store->IsVolatile())
+                continue;
+
+        if (const auto *load = dynamic_cast<const LoadInstruction *>(user))
+            if (load->GetPointer() == this && !load->IsVolatile())
+                continue;
+
+        if (const auto *element = dynamic_cast<const ElementPointerInstruction *>(user))
+            if (element->GetPointer() == this && element->IsZeroOffset() && element->IsPromotable())
+                continue;
+
+        return false;
+    }
+
+    return true;
 }
 
 const scc::ir::Type *scc::ir::Value::GetType() const

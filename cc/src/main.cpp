@@ -49,6 +49,7 @@ int main(int argc, const char **argv)
 
     parser.Parse();
 
+    ir_module.Optimize();
     ir_module.Print(std::cout);
 
     // ir_module.PrintAssembly(std::cout, platform);

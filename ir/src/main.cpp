@@ -37,9 +37,15 @@ int main(int argc, const char **argv)
 
     parser.Parse();
 
+    std::cout << "parsed:" << std::endl;
     module.Print(std::cout);
 
-    module.PrintAssembly(std::cout, platform);
+    module.Optimize();
+
+    std::cout << "optimized:" << std::endl;
+    module.Print(std::cout);
+
+    // module.PrintAssembly(std::cout, platform);
 
     return 0;
 }

@@ -133,3 +133,15 @@ std::string scc::ir::Module::GenerateSymbolName() const
         return name;
     }
 }
+
+void scc::ir::Module::Optimize()
+{
+    for (const auto &symbol : m_Symbols)
+    {
+        auto *function = dynamic_cast<Function *>(symbol.get());
+        if (!function)
+            continue;
+
+        function->Optimize();
+    }
+}

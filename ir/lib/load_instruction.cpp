@@ -44,17 +44,10 @@ void scc::ir::LoadInstruction::Replace(Value *value, Value *with)
     }
 }
 
-bool scc::ir::LoadInstruction::CanPrint() const
-{
-    return IsUsed() || m_Volatile;
-}
-
 std::ostream &scc::ir::LoadInstruction::Print(std::ostream &stream) const
 {
     if (IsUsed())
         stream << '%' << m_Name << " = ";
-    else if (!m_Volatile)
-        return stream;
 
     m_Type->Print(stream) << " load ";
     if (m_Volatile)
@@ -71,4 +64,9 @@ std::ostream &scc::ir::LoadInstruction::PrintAssembly(std::ostream &stream, Lowe
 scc::ir::Value *scc::ir::LoadInstruction::GetPointer() const
 {
     return m_Pointer;
+}
+
+bool scc::ir::LoadInstruction::IsVolatile() const
+{
+    return m_Volatile;
 }

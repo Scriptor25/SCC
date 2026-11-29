@@ -95,6 +95,9 @@ void scc::ir::Parser::Parse()
 
                 while (!At(TokenType::Other, "}"))
                 {
+                    if (Skip(TokenType::EndOfLine))
+                        continue;
+
                     if (Skip(TokenType::Other, "."))
                     {
                         auto block_name = Expect(TokenType::Identifier).Value;
@@ -103,6 +106,8 @@ void scc::ir::Parser::Parse()
 
                         auto *block = m_Builder.GetOrCreateBlock(function, std::move(block_name));
                         m_Builder.SetInsertBlock(block);
+
+                        continue;
                     }
 
                     ParseInstruction();

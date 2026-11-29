@@ -84,3 +84,8 @@ scc::ir::Value *scc::ir::StoreInstruction::GetValue() const
 {
     return m_Value;
 }
+
+bool scc::ir::StoreInstruction::IsVolatile() const
+{
+    return m_Volatile;
+}

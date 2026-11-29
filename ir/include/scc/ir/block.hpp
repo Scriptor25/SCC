@@ -15,6 +15,23 @@ namespace scc::ir
     class Block : public Value
     {
     public:
+        class const_iterator
+        {
+        public:
+            const_iterator(std::vector<std::unique_ptr<Instruction>>::const_iterator base);
+
+            bool operator==(const const_iterator &other) const;
+            bool operator!=(const const_iterator &other) const;
+
+            Instruction *operator*() const;
+            Instruction *operator->() const;
+
+            const_iterator &operator++();
+
+        private:
+            std::vector<std::unique_ptr<Instruction>>::const_iterator base;
+        };
+
         explicit Block(std::string name, Function *function);
 
         void DropAll();
@@ -35,6 +52,7 @@ namespace scc::ir
 
         Instruction *Insert(std::unique_ptr<Instruction> instruction);
         Instruction *InsertBefore(std::unique_ptr<Instruction> instruction, Instruction *before);
+        Instruction *InsertBegin(std::unique_ptr<Instruction> instruction);
 
         void SubstituteNamed(Instruction *instruction) const;
 
@@ -52,6 +70,13 @@ namespace scc::ir
         [[nodiscard]] std::string GenerateValueName() const;
 
         Instruction *GetAfterAllocations() const;
+
+        void FindPromotableAllocInstructions(std::unordered_set<AllocInstruction *> &promotable) const;
+
+        void NormalizeElementPointers();
+
+        [[nodiscard]] const_iterator begin() const;
+        [[nodiscard]] const_iterator end() const;
 
     private:
         std::string m_Name;

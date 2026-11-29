@@ -1,3 +1,7 @@
+#include <iostream>
+#include <queue>
+#include <ranges>
+#include <args/args.hxx>
 #include <scc/ir/argument.hpp>
 #include <scc/ir/block.hpp>
 #include <scc/ir/empty_value.hpp>
@@ -196,5 +200,291 @@ std::string scc::ir::Function::GenerateName() const
 
         if (!found)
             return std::move(name);
+    }
+}
+
+template<typename T = scc::ir::Value>
+using Allocation = std::unordered_map<
+    scc::ir::AllocInstruction *,
+    std::unordered_map<
+        scc::ir::Block *,
+        T *>>;
+
+static void print_in_out(
+    const std::string &name,
+    const Allocation<> &in,
+    const Allocation<> &out)
+{
+    std::cout << "in-out graph for '" << name << "'" << std::endl;
+
+    std::cout << "in:" << std::endl;
+    for (auto &[allocation, allocations] : in)
+    {
+        std::cout << '*' << allocation->GetName() << '*' << std::endl;
+
+        for (auto &[block, value] : allocations)
+        {
+            std::cout << " - " << block->GetName() << " -> ";
+
+            if (value)
+                value->Print(std::cout);
+            else
+                std::cout << "null";
+
+            std::cout << std::endl;
+        }
+    }
+
+    std::cout << "out:" << std::endl;
+    for (auto &[allocation, allocations] : out)
+    {
+        std::cout << '*' << allocation->GetName() << '*' << std::endl;
+
+        for (auto &[block, value] : allocations)
+        {
+            std::cout << " - " << block->GetName() << " -> ";
+
+            if (value)
+                value->Print(std::cout);
+            else
+                std::cout << "null";
+
+            std::cout << std::endl;
+        }
+    }
+}
+
+static bool recalculate(
+    const std::unordered_set<scc::ir::AllocInstruction *> &promotable,
+    Allocation<> &in,
+    Allocation<> &out,
+    Allocation<scc::ir::PhiInstruction> &phis,
+    std::vector<std::unique_ptr<scc::ir::PhiInstruction>> &phi_instructions,
+    scc::ir::Block *block
+)
+{
+    bool change = false;
+    for (auto *allocation : promotable)
+    {
+        std::unordered_map<scc::ir::Block *, scc::ir::Value *> values;
+        for (auto *predecessor : block->GetPredecessors())
+            values[predecessor] = out[allocation][predecessor];
+
+        scc::ir::Value *merged{};
+        bool first = true;
+        bool identical = true;
+
+        for (auto *value : values | std::views::values)
+        {
+            if (first)
+            {
+                merged = value;
+                first = false;
+            }
+            else if (merged != value)
+                identical = false;
+        }
+
+        scc::ir::Value *value;
+        if (identical)
+            value = merged;
+        else
+        {
+            const scc::ir::Type *type{};
+
+            std::vector<std::pair<scc::ir::Block *, scc::ir::Value *>> nodes;
+            nodes.reserve(values.size());
+
+            for (auto &[pre, val] : values)
+            {
+                nodes.emplace_back(pre, val);
+
+                if (!val)
+                    // TODO: instead mark as non-promotable
+                    continue;
+
+                const auto *val_type = val->GetType();
+
+                if (!type)
+                {
+                    type = val_type;
+                    continue;
+                }
+
+                // TODO: instead mark as non-promotable
+                scc::Assert(type == val_type, "phi node type mismatch");
+            }
+
+            auto &phi = phis[allocation][block];
+
+            if (!phi)
+            {
+                auto phi_instruction = std::make_unique<scc::ir::PhiInstruction>(
+                    type,
+                    block,
+                    "phi-" + std::to_string(phi_instructions.size()),
+                    std::move(nodes)
+                );
+                phi = phi_instruction.get();
+                phi_instructions.push_back(std::move(phi_instruction));
+            }
+            else
+            {
+                if (nodes.size() == phi->GetNodeCount())
+                    for (std::size_t i = 0; i < phi->GetNodeCount(); ++i)
+                    {
+                        auto &[fst1, snd1] = nodes[i];
+                        auto &[fst2, snd2] = phi->GetNode(i);
+
+                        if (fst1 != fst2 || snd1 != snd2)
+                        {
+                            change = true;
+                            break;
+                        }
+                    }
+                else
+                    change = true;
+
+                phi->SetNodes(std::move(nodes));
+            }
+
+            value = phi;
+        }
+
+        in[allocation][block] = value;
+
+        for (auto *instruction : *block)
+            if (const auto *store = dynamic_cast<scc::ir::StoreInstruction *>(instruction))
+                if (store->GetPointer() == allocation)
+                    value = store->GetValue();
+
+        if (auto &ref = out[allocation][block]; ref != value)
+        {
+            ref = value;
+            change = true;
+        }
+    }
+
+    return change;
+};
+
+void scc::ir::Function::Optimize()
+{
+    std::unordered_set<AllocInstruction *> promotable;
+
+    Allocation<> in;
+    Allocation<> out;
+
+    Allocation<PhiInstruction> phis;
+
+    std::vector<std::unique_ptr<PhiInstruction>> phi_instructions;
+
+    for (const auto &block : m_Blocks)
+        block->NormalizeElementPointers();
+
+    for (const auto &block : m_Blocks)
+        block->FindPromotableAllocInstructions(promotable);
+
+    std::queue<Block *> worklist;
+    std::unordered_set<Block *> queued;
+
+    for (const auto &block : m_Blocks)
+    {
+        worklist.push(block.get());
+        queued.insert(block.get());
+    }
+
+    for (; !worklist.empty(); worklist.pop())
+    {
+        auto *block = worklist.front();
+        queued.erase(block);
+
+        if (recalculate(
+            promotable,
+            in,
+            out,
+            phis,
+            phi_instructions,
+            block))
+        {
+            for (auto *successor : block->GetSuccessors())
+                if (queued.insert(successor).second)
+                    worklist.push(successor);
+        }
+    }
+
+    // print_in_out(m_Name, in, out);
+    (void) print_in_out;
+
+    for (auto &phi_instruction : phi_instructions | std::views::reverse)
+    {
+        auto *block = phi_instruction->GetBlock();
+        phi_instruction->SetName(block->GenerateValueName());
+        block->InsertBegin(std::move(phi_instruction));
+    }
+    phi_instructions.clear();
+
+    std::vector<Instruction *> erase;
+    for (auto *allocation : promotable)
+        for (const auto &block : m_Blocks)
+        {
+            auto *value = in[allocation][block.get()];
+
+            for (auto *instruction : *block)
+            {
+                if (auto *store = dynamic_cast<StoreInstruction *>(instruction))
+                {
+                    if (store->GetPointer() == allocation)
+                    {
+                        value = store->GetValue();
+                        erase.push_back(store);
+                    }
+                }
+                else if (auto *load = dynamic_cast<LoadInstruction *>(instruction))
+                {
+                    if (load->GetPointer() == allocation)
+                    {
+                        if (load->IsUsed())
+                        {
+                            // TODO: replace null value with actual uninitialized value
+                            // Assert(value, "uninitialized load");
+                            load->ReplaceWith(value);
+                        }
+
+                        erase.push_back(load);
+                    }
+                }
+            }
+        }
+
+    for (auto *instruction : erase)
+        instruction->GetBlock()->Erase(instruction);
+    erase.clear();
+
+    while (true)
+    {
+        erase.clear();
+
+        for (const auto &block : m_Blocks)
+            for (auto *instruction : *block)
+                if (auto *phi = dynamic_cast<PhiInstruction *>(instruction))
+                    if (auto *value = phi->GetTrivialValue())
+                    {
+                        phi->ReplaceWith(value);
+                        erase.push_back(phi);
+                    }
+
+        if (erase.empty())
+            break;
+
+        for (auto *instruction : erase)
+            instruction->GetBlock()->Erase(instruction);
+    }
+
+    for (auto *allocation : promotable)
+    {
+        if (allocation->IsUsed())
+            continue;
+        allocation->GetBlock()->Erase(allocation);
     }
 }

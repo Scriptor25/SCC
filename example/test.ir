@@ -1,0 +1,126 @@
+function i32 @test1() {
+.entry:
+    %p = alloc i32
+    store %p, i32 42
+    %v = i32 load %p
+    ret %v
+}
+
+function i32 @test2() {
+.entry:
+    %p = alloc i32
+    store %p, i32 10
+    store %p, i32 20
+    %v = i32 load %p
+    ret %v
+}
+
+function i32 @test3() {
+.entry:
+    %p = alloc i32
+    store %p, i32 10
+    %a = i32 load %p
+    store %p, i32 20
+    %b = i32 load %p
+    %c = add i32 %a, %b
+    ret %c
+}
+
+function i32 @test4() {
+.entry:
+    %p = alloc i32
+    %q = alloc i32
+
+    store %p, i32 10
+    store %q, i32 20
+
+    %a = i32 load %p
+    %b = i32 load %q
+
+    %c = add i32 %a, %b
+    ret %c
+}
+
+function i32 @test5() {
+.entry:
+    %p = alloc i32
+    %v = i32 load %p
+    ret %v
+}
+
+function i32 @test6() {
+.entry:
+    %p = alloc i32
+
+    store %p, i32 10
+    %a = i32 load %p
+
+    store %p, i32 20
+    %b = i32 load volatile %p
+
+    ret %a
+}
+
+function i32 @test7() {
+.entry:
+    %p = alloc i32
+    %q = element ptr %p, 0
+    %r = element ptr %q, 0
+    store %r, i32 42
+    %v = i32 load %p
+    ret %v
+}
+
+function i32 @test8(i1 %condition) {
+.entry:
+    %p = alloc i32
+    store %p, i32 10
+    br %condition, .left, .right
+
+.left:
+    store %p, i32 20
+    br .merge
+
+.right:
+    store %p, i32 30
+    br .merge
+
+.merge:
+    %v = i32 load %p
+    ret %v
+}
+
+function i32 @test9(i1 %condition) {
+.entry:
+    %p = alloc i32
+    store %p, i32 10
+    br .head
+
+.head:
+    br %condition, .body, .end
+
+.body:
+    store %p, i32 20
+    br .head
+
+.end:
+    %v = i32 load %p
+    ret %v
+}
+
+function i32 @test10(i1 %condition) {
+.entry:
+    %p = alloc i32
+    br %condition, .left, .right
+
+.left:
+    store %p, i32 42
+    br .merge
+
+.right:
+    br .merge
+
+.merge:
+    %v = i32 load %p
+    ret %v
+}
